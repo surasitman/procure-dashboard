@@ -1,0 +1,229 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.pq{--g:#1f7a35;--o:#d97f14;--b:#2f7fe0;font-family:'Noto Sans Thai','Leelawadee UI',Tahoma,var(--font-anthropic-sans),sans-serif;color:var(--color-fg);line-height:1.6;display:grid;gap:28px}
+.pq *{box-sizing:border-box;min-width:0}
+.pq h1{font-size:clamp(24px,3.4vw,36px);line-height:1.3;margin:0 0 8px;font-weight:700}
+.pq h2{font-size:19px;line-height:1.4;margin:0 0 4px;font-weight:700}
+.pq p{margin:0}.pq .sub{color:var(--color-fg-muted);font-size:14px;max-width:80ch}
+.pq .lead{font-size:17px;max-width:78ch}
+.pq .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:14px}
+.pq label{font-size:13px;color:var(--color-fg-muted);display:grid;gap:3px}
+.pq select,.pq input{min-height:40px;font-family:inherit;font-size:15px;max-width:100%}
+.pq input{padding:6px 12px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background-color:var(--color-bg);color:var(--color-fg)}
+.pq .flt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:16px}.pq .flt select{width:100%}
+.pq .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pq .st{color:#fff;padding:20px 34px 20px 46px;margin-right:-14px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%)}
+.pq .st:first-child{padding-left:24px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.pq .st:last-child{margin-right:0}
+.pq .s1{background:#1f7a35}.pq .s2{background:#a85400}.pq .s3{background:#1a5fb4}
+.pq .st h2{font-size:18px}.pq .st .src{font-size:13px}
+.pq .st .n{font-size:clamp(26px,3.4vw,40px);font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.pq .st .d{font-size:14px}
+.pq .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pq .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.pq .kp .n{font-size:28px;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.pq .kp .t{font-size:15px;font-weight:600}.pq .bad{color:var(--color-bad)}
+.pq .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+.pq .box{min-height:250px;margin-top:10px;position:relative}
+.pq .box svg{display:block;width:100%}.pq svg text{font-family:inherit;font-size:13px;fill:var(--color-fg)}
+.pq .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 10px;font-size:13px;width:190px}
+.pq .lg{display:grid;gap:4px;font-size:15px;margin-top:8px}
+.pq .lg div{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center}
+.pq .sw{width:12px;height:12px;border-radius:3px}
+.pq .dv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,3fr);gap:4px 14px;align-items:center;padding:7px 0;border-top:1px solid var(--color-border-line);font-size:14px}
+.pq .tr{position:relative;height:16px}.pq .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:2px}
+.pq .dv .r{text-align:right;font-variant-numeric:tabular-nums}
+.pq .sc{overflow:auto;max-height:620px;margin-top:10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.pq table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+.pq th{position:sticky;top:0;background:var(--color-panel);text-align:left;font-weight:600;padding:9px 10px;border-bottom:1px solid var(--color-border-line);z-index:1}
+.pq td{padding:8px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.pq .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pq .nm{min-width:240px;max-width:360px;overflow-wrap:anywhere}
+.pq td small{display:block;color:var(--color-fg-muted);font-size:13px}
+.pq .lnk{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer;white-space:nowrap}
+.pq .lnk:focus-visible,.pq .btn:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.pq .btn{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.pq .pill{white-space:nowrap}.pq .pill::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,gray);margin-right:6px}
+.pq .det{margin-top:12px;border:2px solid var(--b)}
+.pq .det .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.pq .det .g b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.pq ol,.pq ul{margin:8px 0 0;padding-left:22px;display:grid;gap:8px;max-width:90ch}
+.pq summary{cursor:pointer;font-weight:600;padding:8px 0}
+@media(max-width:760px){.pq .flow{grid-template-columns:minmax(0,1fr);gap:6px}.pq .st,.pq .st:first-child{clip-path:none;margin:0;padding:16px 18px;border-radius:var(--cds-radius)}.pq .kp,.pq .flt{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .two{grid-template-columns:minmax(0,1fr)}.pq .dv{grid-template-columns:minmax(0,1fr) auto}.pq .dv .tr{grid-column:1/-1;order:3}.pq .det .g{grid-template-columns:minmax(0,1fr)}.pq .kp .n{font-size:23px}}
+</style>
+<div class="pq" lang="th">
+<header id="head">
+  <h1>เร่งรัดการจัดซื้อจัดจ้าง ปีงบประมาณ 2570</h1>
+  <p class="lead">ถึงสิ้น <span data-draw="due" data-source="facts" data-field="dueMonth" data-row="0">—</span> โครงการวางแผนจัดซื้อจัดจ้างไว้ <b data-draw="k:due" data-source="kpi" data-field="due" data-row="0">—</b> ลบ. แต่ยื่นคำขอแล้ว <b data-draw="k:asked" data-source="kpi" data-field="asked" data-row="0">—</b> ลบ. หรือ <b data-draw="k:askedPct" data-source="kpi" data-field="askedPct" data-row="0">—</b>% ของแผน</p>
+  <div class="flt" id="filters">
+    <label>กลุ่มวิจัย/ฝ่าย<select class="dash-select" id="f-div" data-draw="sel:div" data-source="projects"></select></label>
+    <label>หัวหน้าโครงการ<select class="dash-select" id="f-lead" data-draw="sel:lead" data-source="projects"></select></label>
+    <label>สถานะโครงการ<select class="dash-select" id="f-pst" data-draw="sel:pst" data-source="projects"></select></label>
+    <label>ประเภทโครงการ<select class="dash-select" id="f-ptype" data-draw="sel:ptype" data-source="projects"></select></label>
+    <label>รูปแบบการวิจัย<select class="dash-select" id="f-rd" data-draw="sel:rd" data-source="projects"></select></label>
+    <label>แหล่งทุน<select class="dash-select" id="f-fund" data-draw="sel:fund" data-source="projects"></select></label>
+    <label>Battle<select class="dash-select" id="f-battle" data-draw="sel:battle" data-source="projects"></select></label>
+    <label>แผนกลยุทธ์ (Agency plan)<select class="dash-select" id="f-agency" data-draw="sel:agency" data-source="projects"></select></label>
+    <label>งบแผนจากภายนอก (บาท)<select class="dash-select" id="f-bud" data-draw="sel:bud" data-source="projects"></select></label>
+  </div>
+  <div class="bar"><button class="btn" id="f-reset" type="button">ล้างตัวกรองทั้งหมด</button><p class="sub">แสดง <b data-draw="nproj">—</b> จาก <span data-draw="f:projects" data-source="facts" data-field="projects" data-row="0">—</span> โครงการ · ข้อมูล ณ <span data-draw="asof" data-source="facts" data-field="asof" data-row="0">—</span> · ลบ. = ล้านบาท</p></div>
+</header>
+
+<section class="flow" id="flow" data-embeddable>
+  <div class="st s1"><h2>ต้นน้ำ: วางแผน</h2><p class="src">myProject (แผนค่าใช้จ่าย)</p><p class="n"><span data-draw="k:due" data-source="kpi" data-field="due" data-row="0">—</span> ลบ.</p><p class="d">แผนที่ถึงกำหนดแล้ว จากทั้งปี <span data-draw="k:year" data-source="kpi" data-field="year" data-row="0">—</span> ลบ.</p></div>
+  <div class="st s2"><h2>กลางน้ำ: ยื่นคำขอ</h2><p class="src">RPS Request</p><p class="n"><span data-draw="k:asked" data-source="kpi" data-field="asked" data-row="0">—</span> ลบ.</p><p class="d"><span data-draw="k:askedPct" data-source="kpi" data-field="askedPct" data-row="0">—</span>% ของแผน ในนี้ยังไม่ออก PR <span data-draw="k:pend" data-source="kpi" data-field="pend" data-row="0">—</span> ลบ.</p></div>
+  <div class="st s3"><h2>ปลายน้ำ: จัดซื้อจัดจ้าง</h2><p class="src">PABI</p><p class="n"><span data-draw="k:ok" data-source="kpi" data-field="ok" data-row="0">—</span> ลบ.</p><p class="d">PR อนุมัติแล้ว <span data-draw="k:okPct" data-source="kpi" data-field="okPct" data-row="0">—</span>% ของแผน</p></div>
+</section>
+
+<section class="kp" id="kpis">
+  <div class="card" id="k-gap" data-embeddable><p class="t">แผนที่ถึงกำหนดแต่ยังไม่ยื่น</p><p class="n bad"><span data-draw="k:gap" data-source="kpi" data-field="gap" data-row="0">—</span> ลบ.</p><p class="sub">รวมส่วนที่ขาดของแต่ละโครงการ</p></div>
+  <div class="card" id="k-high" data-embeddable><p class="t">โครงการเร่งด่วนสูง</p><p class="n"><span data-draw="k:high" data-source="kpi" data-field="high" data-row="0">—</span> โครงการ</p><p class="sub">คิดเป็น <span data-draw="k:highPct" data-source="kpi" data-field="highPct" data-row="0">—</span>% ของยอดที่ยังไม่ยื่น</p></div>
+  <div class="card" id="k-tor" data-embeddable><p class="t">ค้างรอ TOR/เอกสารครบ</p><p class="n"><span data-draw="k:tor" data-source="kpi" data-field="tor" data-row="0">—</span> ลบ.</p><p class="sub"><span data-draw="k:torN" data-source="kpi" data-field="torN" data-row="0">—</span> คำขอใน RPS เกิน 7 วันทำการแล้ว <span data-draw="k:tor7" data-source="kpi" data-field="tor7" data-row="0">—</span></p></div>
+  <div class="card" id="k-end" data-embeddable><p class="t">จบใน 90 วัน แต่ยังมียอดไม่ยื่น</p><p class="n"><span data-draw="k:endN" data-source="kpi" data-field="endN" data-row="0">—</span> โครงการ</p><p class="sub">ยอดที่ยังไม่ยื่น <span data-draw="k:endAmt" data-source="kpi" data-field="endAmt" data-row="0">—</span> ลบ. รวมที่เลยวันจบแล้ว</p></div>
+</section>
+
+<section class="two">
+  <div class="card" id="c-status" data-embeddable data-source="mix projects"><h2>สถานะโครงการเทียบแผน</h2><p class="sub">นับโครงการที่มีแผนจัดซื้อจัดจ้างปีนี้</p><div class="box" data-draw="donut"></div></div>
+  <div class="card" id="c-trend" data-embeddable data-source="trend"><h2>แผนสะสมเทียบคำขอสะสม (ลบ.)</h2><p class="sub">คำขอ = PR ที่ยังใช้ได้ รวมคำขอใน RPS ที่ยังไม่ออก PR</p><div class="box" data-draw="trend" style="min-height:300px"></div></div>
+</section>
+
+<section class="card" id="c-div" data-embeddable data-source="divs"><h2>กลุ่มไหนห่างจากแผนมากที่สุด</h2><p class="sub">แถบสีเขียวอ่อน = แผนที่ถึงกำหนด แถบสีส้ม = ยื่นคำขอแล้ว เรียงตามยอดที่ยังไม่ยื่น</p><div data-draw="divs" style="margin-top:10px"></div></section>
+
+<section id="act"><h2>เรื่องที่ควรเร่งก่อน</h2>
+<ol>
+  <li><b>ปิดงาน TOR ก่อน</b> เงินในระบบ RPS ที่ยังไม่ออก PR ค้างอยู่ที่ขั้นรอ TOR/เอกสารครบ <span data-draw="k:tor" data-source="kpi" data-field="tor" data-row="0">—</span> ลบ. โดย 5 รายการใหญ่สุดรวม <span data-draw="k:top5" data-source="kpi" data-field="top5" data-row="0">—</span> ลบ. ควรนัดผู้ขอและพัสดุทำ TOR ให้จบทีละราย</li>
+  <li><b>ให้หัวหน้าโครงการเร่งด่วนสูงยืนยันแผน</b> ถ้ายังใช้เงินตามแผนให้ยื่นคำขอ ถ้าไม่ใช้แล้วให้ปรับแผนใน myProject จะได้เห็นยอดที่ต้องเร่งจริง</li>
+  <li><b>เตรียมรอบถัดไป</b> สามเดือนหน้ามีแผนอีก <span data-draw="k:next" data-source="kpi" data-field="next" data-row="0">—</span> ลบ. ที่ควรเริ่ม TOR ตั้งแต่ตอนนี้</li>
+  <li><b>ตรวจสถานะจ่ายเงินใน PABI</b> ไม่มี PR ใดที่ขอหลัง <span data-draw="lastpaid" data-source="facts" data-field="lastPaidReq" data-row="0">—</span> ขึ้นสถานะ Paid/transfer จึงยังวัดการจ่ายเงินจริงของปีนี้ไม่ได้</li>
+</ol></section>
+
+<section id="s-proj"><h2>โครงการที่ต้องเร่ง</h2><p class="sub">กดรหัสโครงการเพื่อดูต้นน้ำ กลางน้ำ ปลายน้ำของโครงการนั้น ยอดเป็นบาท</p>
+<div class="bar">
+  <label>ค้นหา<input id="f-q" type="search" placeholder="รหัส ชื่อ หรือหัวหน้า"></label>
+  <label>ความเร่งด่วน<select class="dash-select" id="f-pri"><option value="">ทั้งหมด</option><option>สูง</option><option>กลาง</option><option>ต่ำ</option></select></label>
+  <label>สถานะเทียบแผน<select class="dash-select" id="f-st"><option value="">ทั้งหมด</option><option>ยังไม่ยื่นคำขอ</option><option>ช้ากว่าแผน</option><option>ตามแผน</option><option>ยังไม่ถึงกำหนด</option></select></label>
+  <p class="sub">พบ <span data-draw="pcount">—</span> โครงการ</p>
+</div>
+<div class="card det" id="detail" hidden><div data-draw="detail" data-source="projects actions"></div><button class="btn" id="d-close" type="button">ปิดรายละเอียด</button></div>
+<div class="sc"><table id="t-proj" data-source="plist" data-row-key="p"><thead><tr><th data-field="p">รหัส</th><th data-field="name">โครงการ / หัวหน้า</th><th data-field="pri">เร่งด่วน</th><th data-field="status">เทียบแผน</th><th class="num" data-field="gap">ยังไม่ยื่น</th><th class="num" data-field="planDue">แผนถึงกำหนด</th><th class="num" data-field="asked">ยื่นแล้ว</th><th class="num" data-field="prOk">PR อนุมัติ</th><th class="num" data-field="left">เหลือ (วัน)</th></tr></thead><tbody data-draw="ptable"></tbody></table></div>
+</section>
+
+<section id="s-act"><h2>เอกสารที่ค้างอยู่ตอนนี้</h2><p class="sub">รวมงานที่ไม่ผูกโครงการ (ถือเป็น “ไม่ระบุ” ในตัวกรอง) และคำขอที่ค้างจากปี 2569 อายุนับเป็นวันทำการ จ.–ศ.</p>
+<div class="bar">
+  <label>ค้างที่ขั้น<select class="dash-select" id="f-stage"><option value="">ทุกขั้น</option><option>รอ TOR/เอกสารครบ</option><option>RPS กำลังทำ ยังไม่มี PR</option><option>รออนุมัติ PR</option><option>อนุมัติแล้ว รอพัสดุรับงาน</option></select></label>
+  <label>เรียงตาม<select class="dash-select" id="f-sort"><option value="amt">วงเงินมากสุด</option><option value="days">ค้างนานสุด</option></select></label>
+  <p class="sub">พบ <span data-draw="acount">—</span> รายการ</p>
+</div>
+<div class="sc"><table id="t-act" data-source="alist" data-row-key="key"><thead><tr><th data-field="key">เลขที่</th><th data-field="obj">รายการ</th><th data-field="stage">ค้างที่</th><th class="num" data-field="amt">บาท</th><th class="num" data-field="days">ค้าง (วัน)</th><th data-field="who">ผู้ขอ</th><th data-field="p">โครงการ</th></tr></thead><tbody data-draw="atable"></tbody></table></div>
+</section>
+
+<section class="card" id="c-lead" data-embeddable><h2>RPS ใช้เวลาทำ PR นานแค่ไหน</h2><p class="sub">วันทำการตั้งแต่กรอกคำขอถึงงานเสร็จ เฉพาะงานที่เสร็จแล้ว</p>
+<div class="sc" style="max-height:none"><table data-source="lead" data-row-key="fy" style="min-width:0"><thead><tr><th data-field="fy">ปีงบ</th><th class="num" data-field="n">งานเสร็จ</th><th class="num" data-field="median">ค่ากลาง</th><th class="num" data-field="p90">90% เสร็จใน</th><th class="num" data-field="over">เกิน 7 วัน (%)</th></tr></thead><tbody data-draw="ltable"></tbody></table></div></section>
+
+<details id="notes"><summary>นิยามและข้อจำกัดของตัวเลข</summary>
+<ul class="sub">
+  <li><b>แผนจัดซื้อจัดจ้าง</b> คือเงินสด (in cash) ปี 2570 หมวดวัสดุ ครุภัณฑ์ ต้นแบบ ค่าจ้าง วิเคราะห์ทดสอบ เช่า ซ่อม จัดกิจกรรม รายงาน และวารสาร ไม่รวมเงินเดือน ค่าจ้าง NCR เดินทาง ค่าตอบแทน และค่าบริหารโครงการ แผนเงินสดทุกหมวดรวม <span data-draw="f:cashPlan" data-source="facts" data-field="cashPlan" data-row="0">—</span> บาท</li>
+  <li><b>ตามแผน</b> = ยื่นแล้วตั้งแต่ 80% ของแผนถึงกำหนด <b>เร่งด่วนสูง</b> = ยังไม่ยื่นตั้งแต่ 1 ล้านบาท หรือตั้งแต่ 2 แสนบาทและโครงการเหลือไม่เกิน 180 วัน <b>กลาง</b> = ตั้งแต่ 2 แสนบาท เกณฑ์เหล่านี้ตั้งขึ้นเพื่อจัดลำดับ ปรับได้</li>
+  <li>PR จาก RPS หรือของโครงการอื่นนอกแผนปีนี้อีก <span data-draw="f:outN" data-source="facts" data-field="outN" data-row="0">—</span> ใบ <span data-draw="f:outAmt" data-source="facts" data-field="outAmt" data-row="0">—</span> บาท ไม่นับในการเทียบแผน</li>
+  <li>การเบิกตรง EX/AV ที่ข้อความระบุว่าเป็นซื้อหรือจ้างและไม่ผูก PR มี <span data-draw="f:directAmt" data-source="facts" data-field="directAmt" data-row="0">—</span> บาท ไม่นับเป็นคำขอ แต่แสดงในรายละเอียดโครงการ</li>
+  <li>PR ทั่วไปที่พัสดุรับไว้ใน 6 เดือนก่อนหน้าแต่ออกในปี 2569 มี <span data-draw="f:lateN" data-source="facts" data-field="lateN" data-row="0">—</span> ใบ <span data-draw="f:lateAmt" data-source="facts" data-field="lateAmt" data-row="0">—</span> บาท บางส่วนอาจเป็นงานของแผนปีนี้ ยอดที่ยังไม่ยื่นจริงจึงอาจต่ำกว่าที่แสดง</li>
+  <li>ยอดจ่ายจริงจาก PABI2 ในไฟล์แผนมีเพียง <span data-draw="f:actual" data-source="facts" data-field="actual" data-row="0">—</span> บาท และอัปเดตเฉพาะบางโครงการ จึงไม่ใช้วัดการเบิกจ่าย</li>
+  <li>ตัด PR ที่ยกเลิก ไม่อนุมัติ หรือเป็นรายการทดสอบ และตัดแถวพิมพ์ซ้ำของ PR ปีนี้ <span data-draw="f:dupRows" data-source="facts" data-field="dupRows" data-row="0">—</span> แถว (รายงาน PABI พิมพ์ PR ซ้ำตามจำนวนใบ EX)</li>
+</ul></details>
+</div>
+<script>
+// ตัวกรองหลักของทั้งหน้า ชื่อตรงกับคอลัมน์ในข้อมูล
+const KEYS = ['div','lead','pst','ptype','rd','fund','battle','agency','bud'];
+const match = (r, f, skip) => KEYS.every(k => k === skip || !f[k] || r[k] === f[k]);
+dash.calc('kpi', {title:'ตัวเลขหลักของหน้า', description:'รวมจากรายโครงการและเอกสารค้าง ตามกลุ่มที่เลือก หน่วยล้านบาท', inputs:['projects','actions'], fn:(projects, actions) => {
+  const f = dash.params(), ok = r => match(r, f);
+  const P = projects.filter(ok), T = actions.filter(ok).filter(r => r.stage === 'รอ TOR/เอกสารครบ');
+  const sum = (a, k) => a.reduce((s, r) => s + (+r[k] || 0), 0), M = v => Math.round(v / 1e4) / 100, pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+  const due = sum(P,'planDue'), asked = sum(P,'asked'), gap = sum(P,'gap'), hi = P.filter(r => r.pri === 'สูง'), en = P.filter(r => r.left !== null && r.left <= 90 && r.gap > 0);
+  const top = T.map(r => r.amt).sort((a, b) => b - a).slice(0, 5).reduce((s, v) => s + v, 0);
+  return [{year:M(sum(P,'planYear')), due:M(due), asked:M(asked), askedPct:pct(asked,due), pend:M(sum(P,'pend')), ok:M(sum(P,'prOk')), okPct:pct(sum(P,'prOk'),due), gap:M(gap), high:hi.length, highPct:pct(sum(hi,'gap'),gap), tor:M(sum(T,'amt')), torN:T.length, tor7:T.filter(r => r.days > 7).length, top5:M(top), endN:en.length, endAmt:M(sum(en,'gap')), next:M(sum(P,'planNext'))}];
+}});
+dash.calc('mix', {title:'จำนวนโครงการตามสถานะ', inputs:['projects'], fn:(projects) => {
+  const f = dash.params(), P = projects.filter(r => match(r, f));
+  return ['ยังไม่ยื่นคำขอ','ช้ากว่าแผน','ตามแผน','ยังไม่ถึงกำหนด'].map(status => ({status, n:P.filter(r => r.status === status).length}));
+}});
+dash.calc('trend', {title:'แผนและคำขอสะสมรายเดือน', description:'หน่วยล้านบาท คำขอค้างจากปีก่อนนับเข้าเดือนแรก', inputs:['monthly','projects','facts'], fn:(monthly, projects, facts) => {
+  const f = dash.params(), S = new Set(projects.filter(r => match(r, f)).map(r => r.p)), R = monthly.filter(r => S.has(r.p)), due = facts[0]?.dueM ?? 0; let a = 0, b = 0;
+  return [1,2,3,4,5,6,7,8,9,10,11,12].map(m => { const x = R.filter(r => r.m === m); a += x.reduce((s, r) => s + r.plan, 0); const has = m <= due; if (has) b += x.reduce((s, r) => s + (r.asked || 0), 0);
+    return {m, month:['ต.ค.','พ.ย.','ธ.ค.','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.'][m - 1], plan:Math.round(a / 1e4) / 100, asked:has ? Math.round(b / 1e4) / 100 : null}; });
+}});
+dash.calc('divs', {title:'แผนเทียบคำขอรายกลุ่ม', description:'หน่วยล้านบาท', inputs:['projects'], fn:(projects) => {
+  const f = dash.params(), g = {}; for (const r of projects) { if (!match(r, f, 'div')) continue; const o = g[r.div] ??= {div:r.div, due:0, asked:0, gap:0}; o.due += r.planDue; o.asked += r.asked; o.gap += r.gap; }
+  const M = v => Math.round(v / 1e4) / 100; return Object.values(g).sort((a, b) => b.gap - a.gap).map(o => ({div:o.div, due:M(o.due), asked:M(o.asked), gap:M(o.gap)}));
+}});
+dash.calc('plist', {title:'โครงการตามตัวกรอง', inputs:['projects'], fn:(projects) => {
+  const f = dash.params(), q = (f.q || '').trim().toLowerCase();
+  return projects.filter(r => match(r, f) && (!f.pri || r.pri === f.pri) && (!f.st || r.status === f.st) && (!q || (r.p + ' ' + r.name + ' ' + r.lead).toLowerCase().includes(q)));
+}});
+dash.calc('alist', {title:'เอกสารค้างตามตัวกรอง', inputs:['actions'], fn:(actions) => {
+  const f = dash.params(), k = f.sort === 'days' ? 'days' : 'amt';
+  return actions.filter(r => match(r, f) && (!f.stage || r.stage === f.stage)).sort((a, b) => b[k] - a[k]);
+}});
+dash.calc('lead', {title:'เวลาทำ PR ของ RPS', inputs:['leadtime'], fn:(leadtime) => leadtime.map(r => ({fy:r.fy, n:r.n, median:r.median, p90:r.p90, over:Math.round(r.over7 * 1000) / 10}))});
+
+const nf = new Intl.NumberFormat('en-US', {maximumFractionDigits:0}), n1 = new Intl.NumberFormat('en-US', {maximumFractionDigits:1}), n2 = new Intl.NumberFormat('en-US', {maximumFractionDigits:2});
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined && x !== null) e.textContent = x; return e; };
+const thDate = s => { const [y, m, d] = s.split('-').map(Number); return d + ' ' + ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m - 1] + ' ' + (y + 543); };
+const COL = {'ยังไม่ยื่นคำขอ':'var(--color-bad)','ช้ากว่าแผน':'var(--color-warn)','ตามแผน':'var(--color-ok)','ยังไม่ถึงกำหนด':'var(--cds-chart-muted)','สูง':'var(--color-bad)','กลาง':'var(--color-warn)','ต่ำ':'var(--cds-chart-muted)'};
+const pill = t => { const e = el('span', 'pill', t); e.style.setProperty('--c', COL[t] || 'gray'); return e; };
+const one = (id, k, f) => e => { const g = dash.data(id); e.textContent = g.status === 'ok' && g.data[0] ? f(g.data[0][k]) : '—'; };
+for (const k of ['year','due','asked','askedPct','pend','ok','okPct','gap','high','highPct','tor','torN','tor7','top5','endN','endAmt','next']) dash.draw('k:' + k, one('kpi', k, v => n1.format(v)));
+for (const k of ['cashPlan','outN','outAmt','directAmt','lateN','lateAmt','actual','dupRows','projects']) dash.draw('f:' + k, one('facts', k, v => nf.format(v)));
+dash.draw('asof', one('facts', 'asof', thDate)); dash.draw('lastpaid', one('facts', 'lastPaidReq', thDate)); dash.draw('due', one('facts', 'dueMonth', v => v));
+const BUD = ['ต่ำกว่า 1 แสน','1 แสน ถึงต่ำกว่า 1 ล้าน','1 ล้าน ถึง 5 ล้าน','มากกว่า 5 ล้าน ถึง 10 ล้าน','มากกว่า 10 ล้าน'];
+for (const k of KEYS) dash.draw('sel:' + k, s => { const f = dash.params(), n = new Map(), g = dash.data('projects');
+  for (const r of g.data) if (match(r, f, k)) n.set(r[k], (n.get(r[k]) || 0) + 1);
+  if (k === 'div') for (const r of dash.data('actions').data) if (match(r, f, k) && !n.has(r.div)) n.set(r.div, 0);
+  if (f[k] && !n.has(f[k])) n.set(f[k], 0);
+  const o = [...n.keys()].sort((a, b) => (a === 'ไม่ระบุ') - (b === 'ไม่ระบุ') || (k === 'bud' ? BUD.indexOf(a) - BUD.indexOf(b) : a.localeCompare(b, 'th')));
+  s.replaceChildren(new Option('ทั้งหมด', ''), ...o.map(v => new Option(`${v} (${n.get(v)})`, v))); s.value = f[k] || ''; s.onchange = () => dash.setParams({[k]:s.value}); });
+dash.draw('nproj', e => { const g = dash.data('projects'); e.textContent = g.status === 'ok' ? nf.format(g.data.filter(r => match(r, dash.params())).length) : '—'; });
+const msg = (e, g) => { if (g.status === 'ok' && g.data.length) return false; e.replaceChildren(el('p', 'sub', g.status === 'loading' ? '' : g.status === 'ok' ? 'ไม่มีรายการตามตัวกรอง' : 'โหลดข้อมูลส่วนนี้ไม่สำเร็จ')); return true; };
+
+dash.draw('donut', e => { const g = dash.data('mix'); if (msg(e, g)) return; const D = g.data, tot = D.reduce((s, r) => s + r.n, 0), w = 210; e.replaceChildren(); if (!tot) { e.append(el('p', 'sub', 'ไม่มีโครงการตามตัวกรอง')); return; }
+  const s = d3.select(e).append('svg').attr('viewBox', `0 0 ${w} ${w}`).attr('role', 'img').attr('aria-label', D.map(r => r.status + ' ' + r.n).join(', ')).style('max-width', '210px').style('margin', '0 auto');
+  const c = s.append('g').attr('transform', `translate(${w / 2},${w / 2})`), arc = d3.arc().innerRadius(62).outerRadius(100).padAngle(.015);
+  c.selectAll('path').data(d3.pie().sort(null).value(r => r.n)(D)).join('path').attr('d', arc).style('fill', x => COL[x.data.status]);
+  c.append('text').attr('text-anchor', 'middle').attr('dy', 2).style('font-size', '32px').style('font-weight', 700).text(tot); c.append('text').attr('text-anchor', 'middle').attr('dy', 24).text('โครงการ');
+  const L = el('div', 'lg'); for (const r of D) { const x = el('div'), k = el('span', 'sw'); k.style.background = COL[r.status]; x.append(k, el('span', '', r.status), el('b', '', `${r.n} (${tot ? Math.round(r.n / tot * 100) : 0}%)`)); L.append(x); } e.append(L); });
+
+dash.draw('trend', e => { const g = dash.data('trend'); if (msg(e, g)) return; const D = g.data, W = Math.max(260, e.clientWidth), H = 300, l = 44, r = 14, t = 34, b = 30; e.replaceChildren();
+  const s = d3.select(e).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'แผนสะสมและคำขอสะสมรายเดือน');
+  const x = d3.scalePoint(D.map(q => q.m), [l + 8, W - r - 8]), y = d3.scaleLinear([0, d3.max(D, q => Math.max(q.plan, q.asked || 0)) || 1], [H - b, t]).nice(5);
+  for (const v of y.ticks(5)) { s.append('line').attr('x1', l).attr('x2', W - r).attr('y1', y(v)).attr('y2', y(v)).style('stroke', 'var(--cds-chart-grid)'); s.append('text').attr('x', l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').text(n1.format(v)); }
+  D.forEach((q, i) => { if (W < 520 && i % 2) return; s.append('text').attr('x', x(q.m)).attr('y', H - 8).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').text(q.month); });
+  const A = D.filter(q => q.asked !== null), ser = [['plan', D, 'var(--g)', 'แผนสะสม'], ['asked', A, 'var(--o)', 'คำขอสะสม']];
+  ser.forEach(([k, d, c, n], i) => { s.append('path').attr('d', d3.line(q => x(q.m), q => y(q[k]))(d)).style('fill', 'none').style('stroke', c).style('stroke-width', 2.5); s.selectAll(null).data(d).join('circle').attr('cx', q => x(q.m)).attr('cy', q => y(q[k])).attr('r', 4).style('fill', c);
+    s.append('rect').attr('x', l + i * 110).attr('y', 6).attr('width', 12).attr('height', 12).attr('rx', 3).style('fill', c); s.append('text').attr('x', l + 18 + i * 110).attr('y', 17).text(n); });
+  const tip = el('div', 'tip'); tip.style.display = 'none'; e.append(tip); const cur = s.append('line').attr('y1', t).attr('y2', H - b).style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
+  s.on('pointermove', ev => { const px = d3.pointer(ev)[0], q = d3.least(D, o => Math.abs(x(o.m) - px)); cur.style('display', null).attr('x1', x(q.m)).attr('x2', x(q.m)); tip.replaceChildren(el('b', '', q.month), el('div', '', `แผนสะสม ${n2.format(q.plan)} ลบ.`)); if (q.asked !== null) tip.append(el('div', '', `คำขอสะสม ${n2.format(q.asked)} ลบ.`)); tip.style.display = ''; tip.style.left = Math.min(Math.max(0, x(q.m) + 10), W - 195) + 'px'; tip.style.top = '110px'; }).on('pointerleave', () => { tip.style.display = 'none'; cur.style('display', 'none'); }); });
+
+dash.draw('divs', e => { const g = dash.data('divs'); if (msg(e, g)) return; const mx = d3.max(g.data, r => Math.max(r.due, r.asked)) || 1, on = dash.params().div; e.replaceChildren(...g.data.map(r => { const o = el('div', 'dv'), t = el('div', 'tr'); if (on && on !== r.div) o.style.opacity = .4;
+  for (const [v, c, a] of [[r.due, 'var(--g)', .35], [r.asked, 'var(--o)', 1]]) { const i = el('i'); i.style.cssText = `width:${v / mx * 100}%;background:${c};opacity:${a}` + (a === 1 ? ';top:4px;bottom:4px' : ''); t.append(i); }
+  const n = el('div', 'r'); n.append(el('b', '', `ขาด ${n1.format(r.gap)}`), el('div', 'sub', `${n1.format(r.asked)} จาก ${n1.format(r.due)}`)); o.append(el('div', '', r.div), t, n); return o; })); });
+
+const td = (c, x) => el('td', c, x), tdn = v => td('num', v === null ? 'ไม่ระบุ' : nf.format(v));
+const empty = (e, n, g) => { const r = el('tr'), c = td('', g.status === 'loading' ? '' : g.status === 'ok' ? 'ไม่มีรายการตามตัวกรอง' : 'โหลดข้อมูลส่วนนี้ไม่สำเร็จ'); c.colSpan = n; r.append(c); e.replaceChildren(r); };
+const pbtn = p => { const b = el('button', 'lnk', p); b.type = 'button'; b.onclick = () => { dash.setParams({proj:p}); document.querySelectorAll('#s-proj').forEach(x => x.scrollIntoView({block:'start'})); }; return b; };
+dash.draw('pcount', e => { const g = dash.data('plist'); e.textContent = g.status === 'ok' ? nf.format(g.data.length) : '—'; });
+dash.draw('acount', e => { const g = dash.data('alist'); e.textContent = g.status === 'ok' ? nf.format(g.data.length) : '—'; });
+dash.draw('ptable', e => { const g = dash.data('plist'); if (g.status !== 'ok' || !g.data.length) return empty(e, 9, g); e.replaceChildren(...g.data.map(r => { const t = el('tr'); t.dataset.key = r.p; const a = td(), n = td('nm', r.name), c = td(), s = td(); a.append(pbtn(r.p)); n.append(el('small', '', `${r.lead} · ${r.div}`)); c.append(pill(r.pri)); s.append(pill(r.status)); const lf = tdn(r.left); if (r.left !== null && r.left <= 90) lf.classList.add('bad'); t.append(a, n, c, s, tdn(r.gap), tdn(r.planDue), tdn(r.asked), tdn(r.prOk), lf); return t; })); });
+dash.draw('atable', e => { const g = dash.data('alist'); if (g.status !== 'ok' || !g.data.length) return empty(e, 7, g); const known = new Set(dash.data('projects').data.map(r => r.p)); e.replaceChildren(...g.data.map(r => { const t = el('tr'); t.dataset.key = r.key; const s = td('', r.stage), d = tdn(r.days), w = td('', r.who), p = td(); if (r.since) s.append(el('small', '', 'ตั้งแต่ ' + thDate(r.since))); if (r.days > 7) d.classList.add('bad'); if (r.by) w.append(el('small', '', 'RPS: ' + r.by)); if (known.has(r.p)) p.append(pbtn(r.p)); else p.textContent = r.p || 'ไม่ผูกโครงการ'; t.append(td('', r.key), td('nm', r.obj), s, tdn(r.amt), d, w, p); return t; })); });
+dash.draw('ltable', e => { const g = dash.data('lead'); if (g.status !== 'ok' || !g.data.length) return empty(e, 5, g); e.replaceChildren(...g.data.map(r => { const t = el('tr'); t.dataset.key = r.fy; t.append(td('', r.fy), tdn(r.n), td('num', n1.format(r.median)), td('num', n1.format(r.p90)), td('num', n1.format(r.over))); return t; })); });
+dash.onData(() => { const p = dash.params().proj; document.querySelectorAll('#detail').forEach(d => { d.hidden = !p; }); });
+dash.draw('detail', e => { const id = dash.params().proj, r = dash.data('projects').data.find(x => x.p === id); if (!r) { e.textContent = '—'; return; } const A = dash.data('actions').data.filter(x => x.p === id), G = el('div', 'g');
+  const cell = (h, v, s) => { const c = el('div'); c.append(el('span', 'sub', h), el('b', '', nf.format(v) + ' บาท'), el('span', 'sub', s)); return c; };
+  G.append(cell('ต้นน้ำ: แผนที่ถึงกำหนด', r.planDue, `ทั้งปี ${nf.format(r.planYear)} · สามเดือนหน้า ${nf.format(r.planNext)}`), cell('กลางน้ำ: ยื่นคำขอแล้ว', r.asked, `ยังไม่ออก PR ${r.pendN} รายการ · เบิกตรง EX/AV ${nf.format(r.direct)}`), cell('ปลายน้ำ: PR อนุมัติ', r.prOk, `PR ที่ใช้ได้ ${r.prN} ใบ`));
+  const h = el('h2', '', `${r.p} ${r.name}`), i = el('p', 'sub', `${r.lead} · ${r.div} · ${r.pst} · สิ้นสุด ${r.stop ? thDate(r.stop) : 'ไม่ระบุ'}`); e.replaceChildren(h, i, G);
+  if (A.length) { const u = el('ul'); for (const a of A) u.append(el('li', '', `${a.key}: ${a.obj} (${nf.format(a.amt)} บาท, ${a.stage}, ${a.days} วันทำการ)`)); e.append(el('b', '', 'เอกสารที่ค้าง'), u, el('p', '', '')); } });
+for (const [id, k] of [['f-pri','pri'],['f-st','st'],['f-stage','stage'],['f-sort','sort']]) document.querySelectorAll('#' + id).forEach(s => { s.value = dash.params()[k] || s.options[0].value; s.addEventListener('change', () => dash.setParams({[k]:s.value})); });
+document.querySelectorAll('#f-q').forEach(i => { let t; i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => dash.setParams({q:i.value}), 200); }); });
+document.querySelectorAll('#f-reset').forEach(b => b.addEventListener('click', () => dash.setParams(Object.fromEntries(KEYS.map(k => [k, ''])))));
+document.querySelectorAll('#d-close').forEach(b => b.addEventListener('click', () => dash.setParams({proj:''})));
+</script>
