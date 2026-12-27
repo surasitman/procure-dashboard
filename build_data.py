@@ -217,5 +217,6 @@ def main():
     save('leadtime', lt, 'RPS/2568-2570.xls'); save('facts', facts, 'Project, RPS, PR')
     save('proctime', pr_time(q, pairs, r), 'PR/2569-2570.xlsx, RPS/2568-2570.xls')
     save('rpstime', rpst, f'RPS/{min(old, default=FY - 2)}-{FY}.xls')
+    import build_procure; print(build_procure.run({str(k) for k in known if isinstance(k, str)}, set(link.index)))      # อ่านไฟล์ใหญ่เฉพาะเมื่อมีการเปลี่ยน
     import make_html; make_html.make()                  # สร้าง index.html ใหม่ทุกครั้ง
 if __name__ == '__main__': main()

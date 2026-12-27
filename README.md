@@ -8,7 +8,7 @@ Dashboard ติดตามการจัดซื้อจัดจ้าง�
 |---|---|
 | ต้นน้ำ: วางแผน | myProject (โฟลเดอร์ `Project`) |
 | กลางน้ำ: ยื่นคำขอ | RPS Request (โฟลเดอร์ `RPS`) |
-| ปลายน้ำ: จัดซื้อจัดจ้าง | PABI (โฟลเดอร์ `PR`) |
+| ปลายน้ำ: จัดซื้อจัดจ้าง | PABI (โฟลเดอร์ `PR` และ `Procure`) |
 
 ## อัปเดตข้อมูล
 
@@ -19,6 +19,7 @@ Procure/
   Project/   Project.xlsx, ProjectExpensePlan.xlsx
   RPS/       2561.xls ... 2570.xls (แท็บวิเคราะห์ RPS ใช้ทุกปีที่มี)
   PR/        2569.xlsx, 2570.xlsx
+  Procure/   procure.xlsx (PB2_purchase_tracking)
   dashboard/ (repo นี้)
 ```
 

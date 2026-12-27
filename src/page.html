@@ -57,12 +57,12 @@
 .pq .f4{grid-template-columns:repeat(4,minmax(0,1fr))}.pq .k5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .pq .bs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px;margin-top:14px}.pq .bs h3{font-size:15px;margin:0 0 6px}
 .pq .br{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 8px;align-items:center;font-size:13px;margin-bottom:6px}.pq .br span{grid-column:1/-1}.pq .br b{text-align:right;font-variant-numeric:tabular-nums}
-.pq .f5{grid-template-columns:repeat(5,minmax(0,1fr))}.pq .k3{grid-template-columns:repeat(3,minmax(0,1fr))}.pq .tt{min-width:760px}.pq #t-rps{min-width:1080px}.pq .tt th,.pq .tt td{padding:7px 8px}.pq .tt thead tr:nth-child(2) th{top:41px}.pq .tt .l{border-left:1px solid var(--color-border-line)}
+.pq .k4{grid-template-columns:repeat(4,minmax(0,1fr))}.pq #t-buy{min-width:2560px}.pq #t-buy .fx{position:sticky;left:0;z-index:1;background:var(--color-bg);min-width:250px;max-width:250px}.pq #t-buy thead .fx{z-index:3;background:var(--color-panel)}.pq #t-buy .gh .fx{background:var(--color-panel)}.pq .f5{grid-template-columns:repeat(5,minmax(0,1fr))}.pq .k3{grid-template-columns:repeat(3,minmax(0,1fr))}.pq .tt{min-width:760px}.pq #t-rps{min-width:1080px}.pq .tt th,.pq .tt td{padding:7px 8px}.pq .tt thead tr:nth-child(2) th{top:41px}.pq .tt .l{border-left:1px solid var(--color-border-line)}
 .pq .tt .gh td{background:var(--color-panel);font-weight:700}.pq .tt .c{text-align:center;white-space:nowrap}
-@media(max-width:760px){.pq .k5,.pq .k3,.pq .bs{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .tabs button{padding:8px 10px;font-size:15px}.pq .flow{grid-template-columns:minmax(0,1fr);gap:6px}.pq .st,.pq .st:first-child{clip-path:none;margin:0;padding:16px 18px;border-radius:var(--cds-radius)}.pq .kp,.pq .flt{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .two{grid-template-columns:minmax(0,1fr)}.pq .dv{grid-template-columns:minmax(0,1fr) auto}.pq .dv .tr{grid-column:1/-1;order:3}.pq .det .g{grid-template-columns:minmax(0,1fr)}.pq .kp .n{font-size:23px}}
+@media(max-width:760px){.pq #t-buy .fx{min-width:150px;max-width:150px}.pq .k5,.pq .k3,.pq .bs{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .tabs button{padding:8px 10px;font-size:15px}.pq .flow{grid-template-columns:minmax(0,1fr);gap:6px}.pq .st,.pq .st:first-child{clip-path:none;margin:0;padding:16px 18px;border-radius:var(--cds-radius)}.pq .kp,.pq .flt{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .two{grid-template-columns:minmax(0,1fr)}.pq .dv{grid-template-columns:minmax(0,1fr) auto}.pq .dv .tr{grid-column:1/-1;order:3}.pq .det .g{grid-template-columns:minmax(0,1fr)}.pq .kp .n{font-size:23px}}
 </style>
 <div class="pq" lang="th">
-<nav class="tabs" id="tabs" role="tablist" aria-label="ส่วนของ Dashboard"><button type="button" role="tab" id="tb-main" aria-controls="tab-main" aria-selected="true">เร่งรัดจัดซื้อจัดจ้าง</button><button type="button" role="tab" id="tb-rps" aria-controls="tab-rps" aria-selected="false">วิเคราะห์ RPS</button><button type="button" role="tab" id="tb-proc" aria-controls="tab-proc" aria-selected="false">ติดตาม</button></nav>
+<nav class="tabs" id="tabs" role="tablist" aria-label="ส่วนของ Dashboard"><button type="button" role="tab" id="tb-main" aria-controls="tab-main" aria-selected="true">เร่งรัดจัดซื้อจัดจ้าง</button><button type="button" role="tab" id="tb-rps" aria-controls="tab-rps" aria-selected="false">วิเคราะห์ RPS</button><button type="button" role="tab" id="tb-proc" aria-controls="tab-proc" aria-selected="false">ติดตาม</button><button type="button" role="tab" id="tb-buy" aria-controls="tab-buy" aria-selected="false">Procure</button></nav>
 <div class="tab" id="tab-main" role="tabpanel" aria-labelledby="tb-main">
 <header id="head">
   <h1>เร่งรัดการจัดซื้อจัดจ้าง ปีงบประมาณ 2570</h1>
@@ -174,7 +174,7 @@
 <div class="tab" id="tab-proc" role="tabpanel" aria-labelledby="tb-proc" hidden>
 <header id="p-head">
   <h1>ติดตามระยะเวลาจัดซื้อจัดจ้าง</h1>
-  <p class="lead">นับจากวันที่ขอ PR ถึงวันที่ของแต่ละขั้น เป็นวันทำการ จ.–ศ. (0 = วันเดียวกัน) ยังไม่ถึงวันโอนเงิน เพราะรายงาน PR ไม่มีวันที่นั้น</p>
+  <p class="lead">นับจากวันที่ขอ PR ถึงวันที่ของแต่ละขั้น เป็นวันทำการ จ.–ศ. (0 = วันเดียวกัน) ดูต่อถึงวันโอนเงินได้ในแท็บ Procure</p>
   <div class="flt f5" id="p-filters">
     <label>ปีของไฟล์<select class="dash-select" id="p-py" data-draw="ppsel:py" data-source="proctime"></select></label>
     <label>ประเภท PR<select class="dash-select" id="p-pt" data-draw="ppsel:pt" data-source="proctime"></select></label>
@@ -198,6 +198,36 @@
   <li><b>MTEC</b> คือ PR ที่ผูกกับโครงการในข้อมูล Project หรือผ่าน RPS ส่วน PR ของหน่วยงานอื่นเลือกดูได้จากตัวกรองหน่วยงาน</li>
   <li>ไม่นับ PR ที่ยกเลิก ไม่อนุมัติ หรือเป็นรายการทดสอบ PR ที่ยังรออนุมัติหรือยังไม่เบิกไม่ถูกนับในขั้นนั้น ค่าเฉลี่ยของปีล่าสุดจึงอาจต่ำกว่าจริง</li>
   <li><b>วันทำการ</b> หักเฉพาะเสาร์–อาทิตย์ ยังไม่หักวันหยุดราชการ</li>
+</ul></details>
+</div>
+<div class="tab" id="tab-buy" role="tabpanel" aria-labelledby="tb-buy" hidden>
+<header id="q-head">
+  <h1>ระยะเวลาจัดซื้อจัดจ้าง จาก PR ถึงโอนเงิน</h1>
+  <p class="lead">นับจากวันที่ PR ถึงวันที่ของแต่ละขั้น เป็นวันทำการ จ.–ศ. (0 = วันเดียวกัน) แยกตามวิธีการจัดหาและจำนวนเงิน</p>
+  <div class="flt f4" id="q-filters">
+    <label>ปีงบประมาณ (ตามวันที่ PR)<select class="dash-select" id="q-cy" data-draw="csel:cy" data-source="purchase"></select></label>
+    <label>วิธีการจัดหา<select class="dash-select" id="q-cm" data-draw="csel:cm" data-source="purchase"></select></label>
+    <label>ศูนย์<select class="dash-select" id="q-cs" data-draw="csel:cs" data-source="purchase"></select></label>
+    <label>เจ้าหน้าที่พัสดุผู้ดำเนินการ<select class="dash-select" id="q-cb" data-draw="csel:cb" data-source="purchase"></select></label>
+  </div>
+  <div class="bar"><button class="btn" id="q-reset" type="button">ล้างตัวกรองทั้งหมด</button><p class="sub">วิเคราะห์ <b data-draw="ccount">—</b> PR</p></div>
+</header>
+<section class="kp k4" id="q-kpis" data-draw="ckpi" data-source="csteps"></section>
+<section class="card" id="q-chart" data-embeddable data-source="cbands"><h2>วงเงินสูงขึ้น ใช้เวลานานขึ้นแค่ไหน</h2><p class="sub">วันทำการเฉลี่ยจากวันที่ PR เฉพาะ 4 ขั้นหลัก</p><div class="bs" data-draw="cbars"></div></section>
+<section id="q-table"><h2>เฉลี่ย เร็วสุด นานสุด แยกตามวิธีการจัดหาและวงเงิน</h2><p class="sub">หน่วยเป็นวันทำการ เลื่อนตารางไปทางขวาเพื่อดูขั้นถัดไป ชี้ที่ค่าเฉลี่ยเพื่อดูจำนวน PR ที่ใช้คำนวณ “–” = ไม่มีวันที่ให้คำนวณ</p>
+<div class="sc" style="max-height:760px"><table id="t-buy" class="tt" data-source="ctable"><thead>
+<tr><th rowspan="2" class="fx">วิธีการจัดหา / จำนวนเงิน</th><th rowspan="2" class="num">PR</th><th colspan="3" class="c l">อนุมัติ PR</th><th colspan="3" class="c l">รายงานขอซื้อ/จ้าง</th><th colspan="3" class="c l">รายงานผลพิจารณา</th><th colspan="3" class="c l">ประกาศผลผู้ชนะ</th><th colspan="3" class="c l">อนุมัติ PD</th><th colspan="3" class="c l">ออก PO</th><th colspan="3" class="c l">รับสินค้า</th><th colspan="3" class="c l">ตรวจรับ</th><th colspan="3" class="c l">วางบิล</th><th colspan="3" class="c l">ตั้งหนี้</th><th colspan="3" class="c l">จ่าย</th><th colspan="3" class="c l">ประมาณโอนเงิน</th></tr>
+<tr><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th></tr>
+</thead><tbody data-draw="ctable"></tbody></table></div></section>
+<details id="q-notes" open><summary>ข้อจำกัดของข้อมูล Procure</summary><ul class="sub">
+  <li><b>ศูนย์</b> ตั้งแต่ปีงบ 2569 ไฟล์ต้นทางบันทึกทุกศูนย์เป็น สก. งานของ MTEC ในปีเหล่านี้จึงระบุจากรหัสโครงการ รหัสหน่วยงานที่เคยเป็นของ ศว. และเลข PR ใน RPS อาจขาดหรือเกินเล็กน้อย</li>
+  <li><b>หลายงวดหรือหลาย PO</b> ใช้วันที่ครั้งแรกของแต่ละขั้น วันที่โอนเงินจึงเป็นของงวดแรก ไม่ใช่งวดสุดท้าย</li>
+  <li><b>วันที่ประมาณโอนเงิน</b> เป็นวันที่ประมาณการจากระบบ อาจไม่ใช่วันที่เงินเข้าบัญชีจริง</li>
+  <li><b>ไม่ระบุวิธี</b> คือ PR ที่ไม่มีวิธีการจัดหาในไฟล์ ส่วนใหญ่ไม่ผ่านขั้น PO จึงมีเฉพาะวันอนุมัติ PR</li>
+  <li><b>จำนวนเงิน</b> คือยอดรวมทุกรายการของ PR ตามไฟล์ งานที่มี PO มักเป็นยอดก่อน VAT งานที่ใกล้ขอบช่วงวงเงินจึงอาจอยู่ช่วงต่ำกว่ายอดรวม VAT</li>
+  <li>แต่ละขั้นคิดจาก PR ที่มีวันที่ของขั้นนั้น จำนวน PR จึงไม่เท่ากัน งานปีล่าสุดที่ยังไม่จ่ายเงินไม่ถูกนับ ค่าเฉลี่ยของปีล่าสุดจึงอาจต่ำกว่าจริง</li>
+  <li>วันที่ที่อยู่ก่อนวันที่ PR ไม่นำมาคิดเวลา และหักเฉพาะเสาร์–อาทิตย์ ยังไม่หักวันหยุดราชการ</li>
+  <li>ไฟล์ต้นทางมีรายการที่ข้อความขึ้นบรรทัดใหม่จนคอลัมน์เลื่อน ต่อกลับได้เกือบทั้งหมด เหลือประมาณ 0.2% ของแถวที่ข้อความขาดจนใช้ไม่ได้</li>
 </ul></details>
 </div>
 </div>
@@ -299,31 +329,34 @@ const BAND = ['ต่ำกว่า 1 แสน','1 แสน ถึงต่�
 const agg = R => { const o = {n:0, sum:0, min:null, max:null, neg:0}; for (const r of R) { o.neg += r.neg || 0; if (!r.n) continue; o.n += r.n; o.sum += r.sum || 0; if (o.min === null || r.min < o.min) o.min = r.min; if (o.max === null || r.max > o.max) o.max = r.max; } return {n:o.n, avg:o.n ? o.sum / o.n : null, min:o.min, max:o.max, neg:o.neg}; };
 const day = v => v === null || v === undefined ? '–' : n1.format(v);
 // x = คำนำหน้า id, ds = ชุดข้อมูล, K = ตัวกรอง:คอลัมน์ (ตัวแรกคือปี), S = ขั้น, bar = ขั้นที่แสดงในกราฟ, A/B = คอลัมน์จัดกลุ่มตาราง
-const timeTab = ({x, ds, K, S, bar, A, B, name, from, back}) => {
+const timeTab = ({x, ds, K, S, bar, A, B, name, from, back, wide}) => {
+  const ex = new WeakMap(), long = D => { if (!wide) return D; if (!ex.has(D)) ex.set(D, D.flatMap(r => { const o = {}; for (const c of [...Object.values(K), 'band']) o[c] = r[c]; const L = [{...o, k:'all', n:r.all}]; for (const [k] of S) if (r[k]) { const v = r[k].split('|'), q = i => v[i] === '' ? null : +v[i]; L.push({...o, k, n:q(0), sum:q(1), min:q(2), max:q(3), neg:q(4)}); } return L; })); return ex.get(D); };
   const ok = (r, f, skip) => Object.keys(K).every(k => k === skip || !f[k] || r[K[k]] === f[k]), yr = Object.keys(K)[0], bars = S.filter(s => bar.includes(s[0]));
-  dash.calc(x + 'steps', {title:`ระยะเวลา ${name} แต่ละขั้น`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), R = D.filter(r => ok(r, f)); return S.map(([k, step]) => ({k, step, ...agg(R.filter(r => r.k === k))})); }});
-  dash.calc(x + 'bands', {title:`ระยะเวลา ${name} ตามวงเงิน`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), R = D.filter(r => ok(r, f)); return bars.flatMap(([k, step]) => BAND.slice(0, 4).map(band => ({k, step, band, ...agg(R.filter(r => r.k === k && r.band === band))}))); }});
+  dash.calc(x + 'steps', {title:`ระยะเวลา ${name} แต่ละขั้น`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), R = long(D).filter(r => ok(r, f)); return S.map(([k, step]) => ({k, step, ...agg(R.filter(r => r.k === k))})); }});
+  dash.calc(x + 'bands', {title:`ระยะเวลา ${name} ตามวงเงิน`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), R = long(D).filter(r => ok(r, f)); return bars.flatMap(([k, step]) => BAND.slice(0, 4).map(band => ({k, step, band, ...agg(R.filter(r => r.k === k && r.band === band))}))); }});
   dash.calc(x + 'table', {title:`ระยะเวลา ${name} ตามประเภทและวงเงิน`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), g = new Map();
-    for (const r of D) { if (!ok(r, f)) continue; const t = r[A] + '|' + r[B]; if (!g.has(t)) g.set(t, {a:r[A], b:r[B], jobs:0, G:{}}); const o = g.get(t); if (r.k === 'all') o.jobs += r.n; for (const b of ['', r.band]) ((o.G[b] ??= {})[r.k] ??= []).push(r); }
-    return [...g.values()].sort((a, b) => b.jobs - a.jobs).flatMap(o => ['', ...BAND].filter(b => o.G[b]).map(b => { const z = {[A]:o.a, [B]:o.b, band:b || 'ทุกวงเงิน', jobs:o.G[b].all.reduce((s, r) => s + r.n, 0)}; for (const [k] of S) { const q = agg(o.G[b][k] || []); z[k + 'N'] = q.n; z[k + 'Avg'] = q.avg; z[k + 'Min'] = q.min; z[k + 'Max'] = q.max; } return z; }));
+    for (const r of long(D)) { if (!ok(r, f)) continue; const t = r[A] + '|' + (B ? r[B] : ''); if (!g.has(t)) g.set(t, {a:r[A], b:r[B], jobs:0, G:{}}); const o = g.get(t); if (r.k === 'all') o.jobs += r.n; for (const b of ['', r.band]) ((o.G[b] ??= {})[r.k] ??= []).push(r); }
+    return [...g.values()].sort((a, b) => b.jobs - a.jobs).flatMap(o => ['', ...BAND].filter(b => o.G[b]).map(b => { const z = {[A]:o.a, ...(B ? {[B]:o.b} : {}), band:b || 'ทุกวงเงิน', jobs:o.G[b].all.reduce((s, r) => s + r.n, 0)}; for (const [k] of S) { const q = agg(o.G[b][k] || []); z[k + 'N'] = q.n; z[k + 'Avg'] = q.avg; z[k + 'Min'] = q.min; z[k + 'Max'] = q.max; } return z; }));
   }});
   dash.calc(x + 'people', {title:`ระยะเวลา ${name} รายบุคคล`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), g = new Map();
-    for (const r of D) { if (!ok(r, f)) continue; if (!g.has(r.by)) g.set(r.by, {}); (g.get(r.by)[r.k] ??= []).push(r); }
+    for (const r of long(D)) { if (!ok(r, f)) continue; if (!g.has(r.by)) g.set(r.by, {}); (g.get(r.by)[r.k] ??= []).push(r); }
     return [...g].map(([by, G]) => { const z = {by, jobs:(G.all || []).reduce((s, r) => s + r.n, 0)}; for (const [k] of S) { const q = agg(G[k] || []); z[k + 'N'] = q.n; z[k + 'Avg'] = q.avg; z[k + 'Min'] = q.min; z[k + 'Max'] = q.max; } return z; }).sort((a, b) => b.jobs - a.jobs); }});
   const cells = (t, r) => { for (const [k] of S) { const a = td('num l', day(r[k + 'Avg'])); a.title = `จาก ${nf.format(r[k + 'N'])} งาน`; t.append(a, td('num', day(r[k + 'Min'])), td('num', day(r[k + 'Max']))); } return t; };
   dash.draw(x + 'people', e => { const g = dash.data(x + 'people'); if (g.status !== 'ok' || !g.data.length) return empty(e, 2 + S.length * 3, g); e.replaceChildren(...g.data.map(r => { const t = el('tr'); t.dataset.key = r.by; t.append(td('', r.by), tdn(r.jobs)); return cells(t, r); })); });
   for (const k of Object.keys(K)) dash.draw(x + 'sel:' + k, s => { const f = dash.params(), n = new Map(), c = K[k];
-    for (const r of dash.data(ds).data) if (r.k === 'all' && ok(r, f, k)) n.set(r[c], (n.get(r[c]) || 0) + r.n);
+    for (const r of long(dash.data(ds).data)) if (r.k === 'all' && ok(r, f, k)) n.set(r[c], (n.get(r[c]) || 0) + r.n);
     if (f[k] && !n.has(f[k])) n.set(f[k], 0);
     const o = [...n.keys()].sort((a, b) => (a === 'ไม่ระบุ') - (b === 'ไม่ระบุ') || (k === yr ? b - a : c === 'by' ? a.localeCompare(b, 'th') : n.get(b) - n.get(a)));
     s.replaceChildren(new Option(k === yr ? 'ทุกปี' : 'ทั้งหมด', ''), ...o.map(v => new Option(`${v} (${nf.format(n.get(v))})`, v))); s.value = f[k] || ''; s.onchange = () => dash.setParams({[k]:s.value}); });
-  dash.draw(x + 'count', e => { const g = dash.data(ds), f = dash.params(); e.textContent = g.status === 'ok' ? nf.format(g.data.filter(r => r.k === 'all' && ok(r, f)).reduce((s, r) => s + r.n, 0)) : '—'; });
+  dash.draw(x + 'count', e => { const g = dash.data(ds), f = dash.params(); e.textContent = g.status === 'ok' ? nf.format(long(g.data).filter(r => r.k === 'all' && ok(r, f)).reduce((s, r) => s + r.n, 0)) : '—'; });
   dash.draw(x + 'kpi', e => { const g = dash.data(x + 'steps'); if (msg(e, g)) return; e.replaceChildren(...g.data.map(r => { const c = el('div', 'card'); c.append(el('p', 't', r.step), el('p', 'n', r.n ? day(r.avg) + ' วัน' : '–'), el('p', 'sub', r.n ? `เร็วสุด ${day(r.min)} · นานสุด ${day(r.max)}` : 'ไม่มีวันที่ให้คำนวณ'), el('p', 'sub', `จาก ${nf.format(r.n)} งาน` + (r.neg ? ` ${back} ${nf.format(r.neg)}` : ''))); return c; })); });
   dash.draw(x + 'bars', e => { const g = dash.data(x + 'bands'); if (msg(e, g)) return; const mx = Math.max(...g.data.map(r => r.avg || 0)) || 1; e.replaceChildren(...bars.map(([k, t]) => { const c = el('div'); c.append(el('h3', '', t)); for (const r of g.data.filter(r => r.k === k)) { const b = el('div', 'br'), tr = el('div', 'tr'), i = el('i'); i.style.cssText = `width:${(r.avg || 0) / mx * 100}%;background:var(--g)` + (r.n ? '' : ';display:none'); tr.append(i); b.title = `${r.band}: เฉลี่ย ${day(r.avg)} เร็วสุด ${day(r.min)} นานสุด ${day(r.max)} วัน จาก ${nf.format(r.n)} งาน`; b.append(el('span', '', `${r.band} (${nf.format(r.n)} งาน)`), tr, el('b', '', day(r.avg))); c.append(b); } return c; })); });
-  dash.draw(x + 'table', e => { const g = dash.data(x + 'table'); if (g.status !== 'ok' || !g.data.length) return empty(e, 2 + S.length * 3, g); e.replaceChildren(...g.data.map(r => { const top = r.band === 'ทุกวงเงิน', t = el('tr', top ? 'gh' : ''), h = td('', top ? r[A] : r.band); t.dataset.key = [r[A], r[B], r.band].join('|'); if (top && r[B] !== 'ไม่ระบุ') h.append(el('small', '', r[B])); if (!top) h.style.paddingLeft = '24px'; t.append(h, tdn(r.jobs)); return cells(t, r); })); });
+  dash.draw(x + 'table', e => { const g = dash.data(x + 'table'); if (g.status !== 'ok' || !g.data.length) return empty(e, 2 + S.length * 3, g); e.replaceChildren(...g.data.map(r => { const top = r.band === 'ทุกวงเงิน', t = el('tr', top ? 'gh' : ''), h = td('', top ? r[A] : r.band); t.dataset.key = [r[A], B ? r[B] : '', r.band].join('|'); if (wide) h.className = 'fx'; if (top && B && r[B] !== 'ไม่ระบุ') h.append(el('small', '', r[B])); if (!top) h.style.paddingLeft = '24px'; t.append(h, tdn(r.jobs)); return cells(t, r); })); });
 };
 timeTab({x:'r', ds:'rpstime', K:{ry:'fy', rs:'svc', rt:'typ', rb:'by'}, S:[['ack','ตอบรับงาน'],['doc','ได้รับเอกสารครบถ้วน'],['rps','RPS ดำเนินการ'],['po','พัสดุส่งออก PO'],['done','งานเสร็จสิ้น']], bar:['ack','doc','rps','done'], A:'svc', B:'typ', name:'RPS', from:'วันที่กรอกเข้าระบบ', back:'ตัดกรอกย้อนหลัง'});
 timeTab({x:'pp', ds:'proctime', K:{py:'fy', pt:'typ', pk:'doc', pb:'by', ps:'scope'}, S:[['appr','อนุมัติ PR'],['ex0','ส่งเรื่องเบิก EX เข้า RPS'],['ex1','RPS ทำเบิก EX เสร็จ']], bar:['appr','ex0','ex1'], A:'typ', B:'doc', name:'PR', from:'วันที่ขอ PR', back:'ตัดวันที่ก่อนวันขอ'});
+timeTab({x:'c', ds:'purchase', wide:true, K:{cy:'fy', cm:'typ', cs:'scope', cb:'by'}, S:[['appr', 'อนุมัติ PR'], ['ask', 'รายงานขอซื้อ/จ้าง'], ['res', 'รายงานผลพิจารณา'], ['win', 'ประกาศผลผู้ชนะ'], ['pd', 'อนุมัติ PD'], ['po', 'ออก PO'], ['rec', 'รับสินค้า'], ['acc', 'ตรวจรับ'], ['bill', 'วางบิล'], ['kv', 'ตั้งหนี้'], ['pay', 'จ่าย'], ['trf', 'ประมาณโอนเงิน']], bar:['po','acc','kv','trf'], A:'typ', name:'Procure', from:'วันที่ PR', back:'ตัดวันที่ก่อนวันที่ PR'});
+document.querySelectorAll('#q-reset').forEach(b => b.addEventListener('click', () => dash.setParams({cy:'', cm:'', cs:'ศว. (MTEC)', cb:''})));
 document.querySelectorAll('#p-reset').forEach(b => b.addEventListener('click', () => dash.setParams({py:'', pt:'', pk:'', pb:'', ps:'MTEC'})));
 document.querySelectorAll('#r-reset').forEach(b => b.addEventListener('click', () => dash.setParams({ry:'', rs:'', rt:'', rb:''})));
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { for (const x of document.querySelectorAll('#tabs button')) { const on = x === b; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } dash.setParams({tab:b.id.slice(3)}); }));
