@@ -17,7 +17,7 @@ Dashboard ติดตามการจัดซื้อจัดจ้าง�
 ```
 Procure/
   Project/   Project.xlsx, ProjectExpensePlan.xlsx
-  RPS/       2568.xls, 2569.xls, 2570.xls
+  RPS/       2561.xls ... 2570.xls (แท็บวิเคราะห์ RPS ใช้ทุกปีที่มี)
   PR/        2569.xlsx, 2570.xlsx
   dashboard/ (repo นี้)
 ```
@@ -28,4 +28,4 @@ Procure/
 python dashboard/build_data.py
 ```
 
-สคริปต์จะสร้าง `data/*.json` และ `index.html` ใหม่ นิยามและข้อจำกัดของตัวเลขอยู่ท้ายหน้า Dashboard
+สคริปต์จะสร้าง `data/*.json` และหน้าเว็บ 2 ฉบับ คือ `docs/index.html` (ฉบับสาธารณะ ไม่มีผู้ดำเนินการในแท็บวิเคราะห์ RPS) และ `index.html` (ฉบับเต็ม ใช้ในเครื่อง ไม่อยู่ใน repo) นิยามและข้อจำกัดของตัวเลขอยู่ท้ายหน้า Dashboard

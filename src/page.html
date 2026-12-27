@@ -50,9 +50,20 @@
 .pq .det .g b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 .pq ol,.pq ul{margin:8px 0 0;padding-left:22px;display:grid;gap:8px;max-width:90ch}
 .pq summary{cursor:pointer;font-weight:600;padding:8px 0}
-@media(max-width:760px){.pq .flow{grid-template-columns:minmax(0,1fr);gap:6px}.pq .st,.pq .st:first-child{clip-path:none;margin:0;padding:16px 18px;border-radius:var(--cds-radius)}.pq .kp,.pq .flt{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .two{grid-template-columns:minmax(0,1fr)}.pq .dv{grid-template-columns:minmax(0,1fr) auto}.pq .dv .tr{grid-column:1/-1;order:3}.pq .det .g{grid-template-columns:minmax(0,1fr)}.pq .kp .n{font-size:23px}}
+.pq [hidden]{display:none!important}.pq .tab{display:grid;gap:28px}
+.pq .tabs{display:flex;gap:4px;border-bottom:1px solid var(--color-border-line)}
+.pq .tabs button{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--color-fg-muted);cursor:pointer}
+.pq .tabs button[aria-selected=true]{color:var(--color-fg);font-weight:700;border-bottom-color:var(--g)}.pq .tabs button:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
+.pq .f4{grid-template-columns:repeat(4,minmax(0,1fr))}.pq .k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pq .bs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px;margin-top:14px}.pq .bs h3{font-size:15px;margin:0 0 6px}
+.pq .br{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 8px;align-items:center;font-size:13px;margin-bottom:6px}.pq .br span{grid-column:1/-1}.pq .br b{text-align:right;font-variant-numeric:tabular-nums}
+.pq #t-rps{min-width:1080px}.pq #t-rps th,.pq #t-rps td{padding:7px 8px}.pq #t-rps thead tr:nth-child(2) th{top:41px}.pq #t-rps .l{border-left:1px solid var(--color-border-line)}
+.pq #t-rps .gh td{background:var(--color-panel);font-weight:700}.pq #t-rps .c{text-align:center;white-space:nowrap}
+@media(max-width:760px){.pq .k5,.pq .bs{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .tabs button{padding:8px 10px;font-size:15px}.pq .flow{grid-template-columns:minmax(0,1fr);gap:6px}.pq .st,.pq .st:first-child{clip-path:none;margin:0;padding:16px 18px;border-radius:var(--cds-radius)}.pq .kp,.pq .flt{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .two{grid-template-columns:minmax(0,1fr)}.pq .dv{grid-template-columns:minmax(0,1fr) auto}.pq .dv .tr{grid-column:1/-1;order:3}.pq .det .g{grid-template-columns:minmax(0,1fr)}.pq .kp .n{font-size:23px}}
 </style>
 <div class="pq" lang="th">
+<nav class="tabs" id="tabs" role="tablist" aria-label="ส่วนของ Dashboard"><button type="button" role="tab" id="tb-main" aria-controls="tab-main" aria-selected="true">เร่งรัดจัดซื้อจัดจ้าง</button><button type="button" role="tab" id="tb-rps" aria-controls="tab-rps" aria-selected="false">วิเคราะห์ RPS</button></nav>
+<div class="tab" id="tab-main" role="tabpanel" aria-labelledby="tb-main">
 <header id="head">
   <h1>เร่งรัดการจัดซื้อจัดจ้าง ปีงบประมาณ 2570</h1>
   <p class="lead">ถึงสิ้น <span data-draw="due" data-source="facts" data-field="dueMonth" data-row="0">—</span> โครงการวางแผนจัดซื้อจัดจ้างไว้ <b data-draw="k:due" data-source="kpi" data-field="due" data-row="0">—</b> ลบ. แต่ยื่นคำขอแล้ว <b data-draw="k:asked" data-source="kpi" data-field="asked" data-row="0">—</b> ลบ. หรือ <b data-draw="k:askedPct" data-source="kpi" data-field="askedPct" data-row="0">—</b>% ของแผน</p>
@@ -131,6 +142,35 @@
   <li>ยอดจ่ายจริงจาก PABI2 ในไฟล์แผนมีเพียง <span data-draw="f:actual" data-source="facts" data-field="actual" data-row="0">—</span> บาท และอัปเดตเฉพาะบางโครงการ จึงไม่ใช้วัดการเบิกจ่าย</li>
   <li>ตัด PR ที่ยกเลิก ไม่อนุมัติ หรือเป็นรายการทดสอบ และตัดแถวพิมพ์ซ้ำของ PR ปีนี้ <span data-draw="f:dupRows" data-source="facts" data-field="dupRows" data-row="0">—</span> แถว (รายงาน PABI พิมพ์ PR ซ้ำตามจำนวนใบ EX)</li>
 </ul></details>
+</div>
+<div class="tab" id="tab-rps" role="tabpanel" aria-labelledby="tb-rps" hidden>
+<header id="r-head">
+  <h1>ระยะเวลาทำงานของ RPS</h1>
+  <p class="lead">นับจากวันที่กรอกเข้าระบบถึงวันที่ของแต่ละขั้น เป็นวันทำการ จ.–ศ. (0 = วันเดียวกัน)</p>
+  <div class="flt f4" id="r-filters">
+    <label>ปีของไฟล์<select class="dash-select" id="r-ry" data-draw="rsel:ry" data-source="rpstime"></select></label>
+    <label>ประเภทการบริการ<select class="dash-select" id="r-rs" data-draw="rsel:rs" data-source="rpstime"></select></label>
+    <label>ประเภท<select class="dash-select" id="r-rt" data-draw="rsel:rt" data-source="rpstime"></select></label>
+    <label>ผู้ดำเนินการ<select class="dash-select" id="r-rb" data-draw="rsel:rb" data-source="rpstime"></select></label>
+  </div>
+  <div class="bar"><button class="btn" id="r-reset" type="button">ล้างตัวกรองทั้งหมด</button><p class="sub">วิเคราะห์ <b data-draw="rcount">—</b> งาน</p></div>
+</header>
+<section class="kp k5" id="r-kpis" data-draw="rkpi" data-source="rsteps"></section>
+<section class="card" id="r-chart" data-embeddable data-source="rbands"><h2>วงเงินสูงขึ้น ใช้เวลานานขึ้นแค่ไหน</h2><p class="sub">วันทำการเฉลี่ยจากวันที่กรอก แยกตามวงเงิน ไม่แสดงวันที่ส่งออก PO เพราะข้อมูลน้อยเกินไป</p><div class="bs" data-draw="rbars"></div></section>
+<section id="r-table"><h2>เฉลี่ย เร็วสุด นานสุด แยกตามประเภทและวงเงิน</h2><p class="sub">หน่วยเป็นวันทำการ ชี้ที่ค่าเฉลี่ยเพื่อดูจำนวนงานที่ใช้คำนวณ “–” = ไม่มีงานที่มีวันที่ให้คำนวณ</p>
+<div class="sc" style="max-height:760px"><table id="t-rps" data-source="rtable"><thead>
+<tr><th rowspan="2">ประเภท / จำนวนเงิน</th><th rowspan="2" class="num">งาน</th><th colspan="3" class="c l">ตอบรับงาน</th><th colspan="3" class="c l">ได้รับเอกสารครบถ้วน</th><th colspan="3" class="c l">RPS ดำเนินการ</th><th colspan="3" class="c l">พัสดุส่งออก PO</th><th colspan="3" class="c l">งานเสร็จสิ้น</th></tr>
+<tr><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th></tr>
+</thead><tbody data-draw="rtable"></tbody></table></div></section>
+<details id="r-notes" open><summary>ข้อจำกัดของข้อมูล RPS</summary><ul class="sub">
+  <li><b>วันที่พัสดุส่งออก PO</b> มีวันที่จริงเฉพาะในไฟล์ปี 2570 และมีน้อยมาก ไฟล์ปี 2562–2569 คอลัมน์นี้เก็บเป็นตัวเลข 1 หรือ 2 จึงคำนวณระยะเวลาไม่ได้</li>
+  <li><b>ประเภท</b> แทบไม่ได้กรอก งานที่ว่างจึงแสดงเป็น “ไม่ระบุ”</li>
+  <li><b>กรอกย้อนหลัง</b> งานที่วันที่ของขั้นนั้นอยู่ก่อนวันที่กรอกเข้าระบบ ไม่นำมาคิดเวลาของขั้นนั้น จำนวนที่ตัดออกแสดงใต้ตัวเลขสรุปแต่ละขั้น</li>
+  <li><b>วันทำการ</b> หักเฉพาะเสาร์–อาทิตย์ ยังไม่หักวันหยุดราชการ งานที่ยังไม่ถึงขั้นใดจะไม่ถูกนับในขั้นนั้น</li>
+  <li><b>นานสุด</b> เป็นค่าของงานเดียว อาจเกิดจากกรอกวันที่ผิด ควรดูคู่กับค่าเฉลี่ย</li>
+  <li><b>ไม่ระบุวงเงิน</b> คืองานที่จำนวนเงินว่าง เป็นศูนย์ หรืออ่านเป็นตัวเลขไม่ได้</li>
+</ul></details>
+</div>
 </div>
 <script>
 // ตัวกรองหลักของทั้งหน้า ชื่อตรงกับคอลัมน์ในข้อมูล
@@ -225,5 +265,29 @@ dash.draw('detail', e => { const id = dash.params().proj, r = dash.data('project
 for (const [id, k] of [['f-pri','pri'],['f-st','st'],['f-stage','stage'],['f-sort','sort']]) document.querySelectorAll('#' + id).forEach(s => { s.value = dash.params()[k] || s.options[0].value; s.addEventListener('change', () => dash.setParams({[k]:s.value})); });
 document.querySelectorAll('#f-q').forEach(i => { let t; i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => dash.setParams({q:i.value}), 200); }); });
 document.querySelectorAll('#f-reset').forEach(b => b.addEventListener('click', () => dash.setParams(Object.fromEntries(KEYS.map(k => [k, ''])))));
+// ---------- แท็บวิเคราะห์ RPS: แถวข้อมูลสรุปไว้เป็น n/sum/min/max จึงรวมข้ามปีและข้ามกลุ่มได้ตรง
+const RK = {ry:'fy', rs:'svc', rt:'typ', rb:'by'}, STEPS = [['ack','ตอบรับงาน'],['doc','ได้รับเอกสารครบถ้วน'],['rps','RPS ดำเนินการ'],['po','พัสดุส่งออก PO'],['done','งานเสร็จสิ้น']];
+const BAND = ['ต่ำกว่า 1 แสน','1 แสน ถึงต่ำกว่า 5 แสน','5 แสน ถึงต่ำกว่า 4 ล้าน','ตั้งแต่ 4 ล้าน','ไม่ระบุวงเงิน'];
+const rmatch = (r, f, skip) => Object.keys(RK).every(k => k === skip || !f[k] || r[RK[k]] === f[k]);
+const agg = R => { const o = {n:0, sum:0, min:null, max:null, neg:0}; for (const r of R) { o.neg += r.neg || 0; if (!r.n) continue; o.n += r.n; o.sum += r.sum || 0; if (o.min === null || r.min < o.min) o.min = r.min; if (o.max === null || r.max > o.max) o.max = r.max; } return {n:o.n, avg:o.n ? o.sum / o.n : null, min:o.min, max:o.max, neg:o.neg}; };
+dash.calc('rsteps', {title:'ระยะเวลา RPS แต่ละขั้น', description:'วันทำการนับจากวันที่กรอกเข้าระบบ', inputs:['rpstime'], fn:(rpstime) => { const f = dash.params(), R = rpstime.filter(r => rmatch(r, f)); return STEPS.map(([k, step]) => ({k, step, ...agg(R.filter(r => r.k === k))})); }});
+dash.calc('rbands', {title:'ระยะเวลา RPS ตามวงเงิน', description:'วันทำการนับจากวันที่กรอกเข้าระบบ', inputs:['rpstime'], fn:(rpstime) => { const f = dash.params(), R = rpstime.filter(r => rmatch(r, f)); return STEPS.filter(s => s[0] !== 'po').flatMap(([k, step]) => BAND.slice(0, 4).map(band => ({k, step, band, ...agg(R.filter(r => r.k === k && r.band === band))}))); }});
+dash.calc('rtable', {title:'ระยะเวลา RPS ตามประเภทและวงเงิน', description:'วันทำการนับจากวันที่กรอกเข้าระบบ', inputs:['rpstime'], fn:(rpstime) => { const f = dash.params(), g = new Map();
+  for (const r of rpstime) { if (!rmatch(r, f)) continue; const t = r.svc + '|' + r.typ; if (!g.has(t)) g.set(t, {svc:r.svc, typ:r.typ, jobs:0, B:{}}); const o = g.get(t); if (r.k === 'all') o.jobs += r.n; for (const b of ['', r.band]) ((o.B[b] ??= {})[r.k] ??= []).push(r); }
+  return [...g.values()].sort((a, b) => b.jobs - a.jobs).flatMap(o => ['', ...BAND].filter(b => o.B[b]).map(b => { const x = {svc:o.svc, typ:o.typ, band:b || 'ทุกวงเงิน', jobs:o.B[b].all.reduce((s, r) => s + r.n, 0)}; for (const [k] of STEPS) { const a = agg(o.B[b][k] || []); x[k + 'N'] = a.n; x[k + 'Avg'] = a.avg; x[k + 'Min'] = a.min; x[k + 'Max'] = a.max; } return x; }));
+}});
+for (const k of Object.keys(RK)) dash.draw('rsel:' + k, s => { const f = dash.params(), n = new Map();
+  for (const r of dash.data('rpstime').data) if (r.k === 'all' && rmatch(r, f, k)) n.set(r[RK[k]], (n.get(r[RK[k]]) || 0) + r.n);
+  if (f[k] && !n.has(f[k])) n.set(f[k], 0);
+  const o = [...n.keys()].sort((a, b) => (a === 'ไม่ระบุ') - (b === 'ไม่ระบุ') || (k === 'ry' ? b - a : k === 'rs' ? n.get(b) - n.get(a) : a.localeCompare(b, 'th')));
+  s.replaceChildren(new Option(k === 'ry' ? 'ทุกปี' : 'ทั้งหมด', ''), ...o.map(v => new Option(`${v} (${nf.format(n.get(v))})`, v))); s.value = f[k] || ''; s.onchange = () => dash.setParams({[k]:s.value}); });
+dash.draw('rcount', e => { const g = dash.data('rpstime'), f = dash.params(); e.textContent = g.status === 'ok' ? nf.format(g.data.filter(r => r.k === 'all' && rmatch(r, f)).reduce((s, r) => s + r.n, 0)) : '—'; });
+const day = v => v === null || v === undefined ? '–' : n1.format(v);
+dash.draw('rkpi', e => { const g = dash.data('rsteps'); if (msg(e, g)) return; e.replaceChildren(...g.data.map(r => { const c = el('div', 'card'); c.append(el('p', 't', r.step), el('p', 'n', r.n ? day(r.avg) + ' วัน' : '–'), el('p', 'sub', r.n ? `เร็วสุด ${day(r.min)} · นานสุด ${day(r.max)}` : 'ไม่มีวันที่ให้คำนวณ'), el('p', 'sub', `จาก ${nf.format(r.n)} งาน` + (r.neg ? ` ตัดกรอกย้อนหลัง ${nf.format(r.neg)}` : ''))); return c; })); });
+dash.draw('rbars', e => { const g = dash.data('rbands'); if (msg(e, g)) return; const mx = Math.max(...g.data.map(r => r.avg || 0)) || 1; e.replaceChildren(...STEPS.filter(s => s[0] !== 'po').map(([k, t]) => { const c = el('div'); c.append(el('h3', '', t)); for (const r of g.data.filter(r => r.k === k)) { const b = el('div', 'br'), tr = el('div', 'tr'), i = el('i'); i.style.cssText = `width:${(r.avg || 0) / mx * 100}%;background:var(--g)` + (r.n ? '' : ';display:none'); tr.append(i); b.title = `${r.band}: เฉลี่ย ${day(r.avg)} เร็วสุด ${day(r.min)} นานสุด ${day(r.max)} วัน จาก ${nf.format(r.n)} งาน`; b.append(el('span', '', `${r.band} (${nf.format(r.n)} งาน)`), tr, el('b', '', day(r.avg))); c.append(b); } return c; })); });
+dash.draw('rtable', e => { const g = dash.data('rtable'); if (g.status !== 'ok' || !g.data.length) return empty(e, 17, g); e.replaceChildren(...g.data.map(r => { const top = r.band === 'ทุกวงเงิน', t = el('tr', top ? 'gh' : ''), h = td('', top ? r.svc : r.band); t.dataset.key = [r.svc, r.typ, r.band].join('|'); if (top && r.typ !== 'ไม่ระบุ') h.append(el('small', '', r.typ)); if (!top) h.style.paddingLeft = '24px'; t.append(h, tdn(r.jobs));
+  for (const [k] of STEPS) { const a = td('num l', day(r[k + 'Avg'])); a.title = `จาก ${nf.format(r[k + 'N'])} งาน`; t.append(a, td('num', day(r[k + 'Min'])), td('num', day(r[k + 'Max']))); } return t; })); });
+document.querySelectorAll('#r-reset').forEach(b => b.addEventListener('click', () => dash.setParams({ry:'', rs:'', rt:'', rb:''})));
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { for (const x of document.querySelectorAll('#tabs button')) { const on = x === b; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } dash.setParams({tab:b.id.slice(3)}); }));
 document.querySelectorAll('#d-close').forEach(b => b.addEventListener('click', () => dash.setParams({proj:''})));
 </script>

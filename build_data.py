@@ -33,12 +33,36 @@ def iso(s): return s.dt.strftime('%Y-%m-%d').where(s.notna(), None)
 def wd(a, b):                                           # วันทำการ จ.-ศ. (ยังไม่หักวันหยุดราชการ)
     return [None if pd.isna(x) or pd.isna(y) else int(np.busday_count(x.date(), y.date())) for x, y in zip(a, b)]
 
+STEP = dict(ack='วันที่ตอบรับงาน', doc='วันที่ได้รับเอกสารครบถ้วน', rps='วันที่ RPS ดำเนินการ', po='วันที่พัสดุส่งออก PO', done='วันที่งานเสร็จสิ้น')
+def rps_time(raw):
+    """ระยะเวลา RPS นับวันทำการจากวันที่กรอกเข้าระบบถึงแต่ละวันที่ สรุปเป็นจำนวน/ผลรวม/ต่ำสุด/สูงสุด ต่อ ปี x บริการ x ประเภท x ผู้ดำเนินการ x วงเงิน"""
+    d = pd.concat([x.assign(fy=str(y)) for y, x in raw.items()], ignore_index=True)
+    d = d[d['รหัสงาน'].notna() & d['รายการ'].notna()].reset_index(drop=True)
+    text = lambda c: clean(d[c].fillna('ไม่ระบุ')).replace('', 'ไม่ระบุ')
+    a = d['จำนวนเงิน'].astype(str).str.replace(r',|บาท|\s', '', regex=True).where(~d['จำนวนเงิน'].astype(str).str.contains(r'\d\s+,'))
+    a = pd.to_numeric(a, errors='coerce')
+    b = pd.DataFrame(dict(fy=d.fy, svc=text('ประเภทการบริการ').str.split(' : ').str[0], typ=text('ประเภท'), by=text('ผู้ดำเนินการ'),
+        band=np.select([a.isna() | (a <= 0), a < 1e5, a < 5e5, a < 4e6], ['ไม่ระบุวงเงิน', 'ต่ำกว่า 1 แสน', '1 แสน ถึงต่ำกว่า 5 แสน', '5 แสน ถึงต่ำกว่า 4 ล้าน'], 'ตั้งแต่ 4 ล้าน')))
+    G = ['fy', 'svc', 'typ', 'by', 'band']; t0 = thai_date(d['วันที่กรอกเข้าระบบ'])
+    out = [b.groupby(G).size().rename('n').reset_index().assign(k='all')]
+    for k, c in STEP.items():
+        t = thai_date(d[c]); ok = t0.notna() & t.notna(); z = b[ok].copy()
+        z['v'] = np.busday_count(t0[ok].values.astype('M8[D]'), t[ok].values.astype('M8[D]')); z['neg'] = t[ok] < t0[ok]
+        z['v'] = z.v.where(~z.neg)                       # วันที่ก่อนวันกรอก = กรอกย้อนหลัง ไม่นำมาคิดเวลา
+        g = z.groupby(G).agg(n=('v', 'count'), sum=('v', 'sum'), min=('v', 'min'), max=('v', 'max'), neg=('neg', 'sum')).reset_index()
+        out.append(g.assign(k=k))
+    o = pd.concat(out, ignore_index=True)
+    return o.astype(object).where(o.notna(), None).to_dict('records')
+
 def main():
     P, R, Q = ROOT / 'Project', ROOT / 'RPS', ROOT / 'PR'
     jobs = [(P / 'ProjectExpensePlan.xlsx', 0, 0), (P / 'Project.xlsx', 'Project_master', 0), (P / 'Project.xlsx', 'project_strategic_plan', 0)]
     jobs += [(R / f'{y}.xls', 0, 1) for y in (FY - 2, FY - 1, FY)] + [(Q / f'{y}.xlsx', 0, None) for y in (FY - 1, FY)]
+    old = [y for y in sorted(int(f.stem) for f in R.glob('[0-9][0-9][0-9][0-9].xls')) if y < FY - 2]   # ปีเก่า ใช้เฉพาะแท็บวิเคราะห์ RPS
+    jobs += [(R / f'{y}.xls', 0, 1) for y in old]
     with ProcessPoolExecutor(4) as ex: plan, master, strat, *rest = ex.map(read, jobs)
-    rps_raw, pr_raw = rest[:3], rest[3:]
+    rps_raw, pr_raw = rest[:3], rest[3:5]
+    rpst = rps_time(dict(zip(old + [FY - 2, FY - 1, FY], rest[5:] + rps_raw)))
     asof = pd.to_datetime(pr_raw[-1].iloc[1, 37]).normalize()
     fm = (asof.month - 10) % 12 + 1                      # เดือนที่เท่าไรของปีงบ (ต.ค. = 1)
 
@@ -179,5 +203,6 @@ def main():
     save('monthly', rows, 'Project/ProjectExpensePlan.xlsx, RPS, PR')
     save('actions', x.to_dict('records'), 'RPS/2569-2570.xls, PR/2570.xlsx')
     save('leadtime', lt, 'RPS/2568-2570.xls'); save('facts', facts, 'Project, RPS, PR')
+    save('rpstime', rpst, f'RPS/{min(old, default=FY - 2)}-{FY}.xls')
     import make_html; make_html.make()                  # สร้าง index.html ใหม่ทุกครั้ง
 if __name__ == '__main__': main()

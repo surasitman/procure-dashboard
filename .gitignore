@@ -3,3 +3,6 @@ __pycache__/
 *.xlsx
 ~$*
 src/_*.json
+# ฉบับเต็มมีระยะเวลาทำงานรายผู้ดำเนินการ ห้ามขึ้น GitHub
+/index.html
+/data/rpstime.json

@@ -8,16 +8,32 @@ HEAD = '''<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name=
 <script>__D3__</script>
 <script>
 const DATA = __DATA__, CALC = {}, DRAW = {}, ON = [];
-let PARAMS = {div:'', proj:'', pri:'', st:'', q:'', stage:'', sort:'amt'};
+let PARAMS = {div:'', proj:'', pri:'', st:'', q:'', stage:'', sort:'amt', ry:'', rs:'', rt:'', rb:''};
 const paint = () => { ON.forEach(f => f()); document.querySelectorAll('[data-draw]').forEach(e => { if (!e.closest('[hidden]')) DRAW[e.dataset.draw]?.(e); }); };
 window.dash = { params: () => PARAMS, setParams(o) { PARAMS = {...PARAMS, ...o}; paint(); }, calc(id, o) { CALC[id] = o; }, draw(n, f) { DRAW[n] = f; }, onData(f) { ON.push(f); },
   data(id) { const c = CALC[id]; return {status:'ok', data: c ? c.fn(...c.inputs.map(k => dash.data(k).data)) : DATA[id]}; } };
 addEventListener('load', paint); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(paint, 150); });
 </script></head><body>
 '''
-def make():
-    data = {n: json.loads((HERE / f'data/{n}.json').read_text(encoding='utf-8'))['rows'] for n in ('projects', 'monthly', 'actions', 'leadtime', 'facts')}
+def no_names(rows):
+    """รวมแถวข้ามผู้ดำเนินการ เพื่อไม่ให้มีชื่อหรือตัวเลขรายคนในฉบับสาธารณะ"""
+    g = {}
+    for r in rows:
+        o = g.setdefault(tuple(r[k] for k in ('fy', 'svc', 'typ', 'band', 'k')), dict(fy=r['fy'], svc=r['svc'], typ=r['typ'], band=r['band'], k=r['k'], n=0, sum=0, min=None, max=None, neg=0))
+        o['n'] += r['n']; o['sum'] += r['sum'] or 0; o['neg'] += r['neg'] or 0
+        for k, fn in (('min', min), ('max', max)):
+            if r[k] is not None: o[k] = r[k] if o[k] is None else fn(o[k], r[k])
+    return list(g.values())
+
+def write(path, data, page):
     head = HEAD.replace('__D3__', (HERE / 'src/d3.min.js').read_text(encoding='utf-8')).replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('<', '\\u003c'))
-    (HERE / 'index.html').write_text(head + (HERE / 'src/page.html').read_text(encoding='utf-8') + '</body></html>', encoding='utf-8')
-    print('สร้าง', HERE / 'index.html')
+    path.parent.mkdir(exist_ok=True); path.write_text(head + page + '</body></html>', encoding='utf-8'); print('สร้าง', path)
+
+def make():
+    data = {n: json.loads((HERE / f'data/{n}.json').read_text(encoding='utf-8'))['rows'] for n in ('projects', 'monthly', 'actions', 'leadtime', 'facts', 'rpstime')}
+    page = (HERE / 'src/page.html').read_text(encoding='utf-8')
+    write(HERE / 'index.html', data, page)               # ฉบับเต็ม ใช้ในเครื่อง ไม่ขึ้น GitHub
+    keep = [x for x in page.split('\n') if 'id="r-rb"' not in x]
+    assert len(keep) == page.count('\n'), 'หาตัวกรองผู้ดำเนินการไม่พบ'
+    write(HERE / 'docs/index.html', {**data, 'rpstime': no_names(data['rpstime'])}, '\n'.join(keep).replace('.f4{grid-template-columns:repeat(4', '.f4{grid-template-columns:repeat(3'))   # ฉบับสาธารณะ
 if __name__ == '__main__': make()
