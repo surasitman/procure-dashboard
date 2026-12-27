@@ -204,9 +204,10 @@
 <header id="q-head">
   <h1>ระยะเวลาจัดซื้อจัดจ้าง จาก PR ถึงโอนเงิน</h1>
   <p class="lead">นับจากวันที่ PR ถึงวันที่ของแต่ละขั้น เป็นวันทำการ จ.–ศ. (0 = วันเดียวกัน) แยกตามวิธีการจัดหาและจำนวนเงิน</p>
-  <div class="flt f4" id="q-filters">
+  <div class="flt f5" id="q-filters">
     <label>ปีงบประมาณ (ตามวันที่ PR)<select class="dash-select" id="q-cy" data-draw="csel:cy" data-source="purchase"></select></label>
-    <label>วิธีการจัดหา<select class="dash-select" id="q-cm" data-draw="csel:cm" data-source="purchase"></select></label>
+    <label>วิธีจัดหา<select class="dash-select" id="q-cm" data-draw="csel:cm" data-source="purchase"></select></label>
+    <label>จำนวนเงิน<select class="dash-select" id="q-cd" data-draw="csel:cd" data-source="purchase"></select></label>
     <label>ศูนย์<select class="dash-select" id="q-cs" data-draw="csel:cs" data-source="purchase"></select></label>
     <label>เจ้าหน้าที่พัสดุผู้ดำเนินการ<select class="dash-select" id="q-cb" data-draw="csel:cb" data-source="purchase"></select></label>
   </div>
@@ -333,7 +334,7 @@ const timeTab = ({x, ds, K, S, bar, A, B, name, from, back, wide}) => {
   const ex = new WeakMap(), long = D => { if (!wide) return D; if (!ex.has(D)) ex.set(D, D.flatMap(r => { const o = {}; for (const c of [...Object.values(K), 'band']) o[c] = r[c]; const L = [{...o, k:'all', n:r.all}]; for (const [k] of S) if (r[k]) { const v = r[k].split('|'), q = i => v[i] === '' ? null : +v[i]; L.push({...o, k, n:q(0), sum:q(1), min:q(2), max:q(3), neg:q(4)}); } return L; })); return ex.get(D); };
   const ok = (r, f, skip) => Object.keys(K).every(k => k === skip || !f[k] || r[K[k]] === f[k]), yr = Object.keys(K)[0], bars = S.filter(s => bar.includes(s[0]));
   dash.calc(x + 'steps', {title:`ระยะเวลา ${name} แต่ละขั้น`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), R = long(D).filter(r => ok(r, f)); return S.map(([k, step]) => ({k, step, ...agg(R.filter(r => r.k === k))})); }});
-  dash.calc(x + 'bands', {title:`ระยะเวลา ${name} ตามวงเงิน`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), R = long(D).filter(r => ok(r, f)); return bars.flatMap(([k, step]) => BAND.slice(0, 4).map(band => ({k, step, band, ...agg(R.filter(r => r.k === k && r.band === band))}))); }});
+  dash.calc(x + 'bands', {title:`ระยะเวลา ${name} ตามวงเงิน`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), R = long(D).filter(r => ok(r, f)); return bars.flatMap(([k, step]) => BAND.slice(0, 4).filter(b => !Object.keys(K).some(p => K[p] === 'band' && f[p] && f[p] !== b)).map(band => ({k, step, band, ...agg(R.filter(r => r.k === k && r.band === band))}))); }});
   dash.calc(x + 'table', {title:`ระยะเวลา ${name} ตามประเภทและวงเงิน`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), g = new Map();
     for (const r of long(D)) { if (!ok(r, f)) continue; const t = r[A] + '|' + (B ? r[B] : ''); if (!g.has(t)) g.set(t, {a:r[A], b:r[B], jobs:0, G:{}}); const o = g.get(t); if (r.k === 'all') o.jobs += r.n; for (const b of ['', r.band]) ((o.G[b] ??= {})[r.k] ??= []).push(r); }
     return [...g.values()].sort((a, b) => b.jobs - a.jobs).flatMap(o => ['', ...BAND].filter(b => o.G[b]).map(b => { const z = {[A]:o.a, ...(B ? {[B]:o.b} : {}), band:b || 'ทุกวงเงิน', jobs:o.G[b].all.reduce((s, r) => s + r.n, 0)}; for (const [k] of S) { const q = agg(o.G[b][k] || []); z[k + 'N'] = q.n; z[k + 'Avg'] = q.avg; z[k + 'Min'] = q.min; z[k + 'Max'] = q.max; } return z; }));
@@ -346,7 +347,7 @@ const timeTab = ({x, ds, K, S, bar, A, B, name, from, back, wide}) => {
   for (const k of Object.keys(K)) dash.draw(x + 'sel:' + k, s => { const f = dash.params(), n = new Map(), c = K[k];
     for (const r of long(dash.data(ds).data)) if (r.k === 'all' && ok(r, f, k)) n.set(r[c], (n.get(r[c]) || 0) + r.n);
     if (f[k] && !n.has(f[k])) n.set(f[k], 0);
-    const o = [...n.keys()].sort((a, b) => (a === 'ไม่ระบุ') - (b === 'ไม่ระบุ') || (k === yr ? b - a : c === 'by' ? a.localeCompare(b, 'th') : n.get(b) - n.get(a)));
+    const o = [...n.keys()].sort((a, b) => (a === 'ไม่ระบุ') - (b === 'ไม่ระบุ') || (k === yr ? b - a : c === 'band' ? BAND.indexOf(a) - BAND.indexOf(b) : c === 'by' ? a.localeCompare(b, 'th') : n.get(b) - n.get(a)));
     s.replaceChildren(new Option(k === yr ? 'ทุกปี' : 'ทั้งหมด', ''), ...o.map(v => new Option(`${v} (${nf.format(n.get(v))})`, v))); s.value = f[k] || ''; s.onchange = () => dash.setParams({[k]:s.value}); });
   dash.draw(x + 'count', e => { const g = dash.data(ds), f = dash.params(); e.textContent = g.status === 'ok' ? nf.format(long(g.data).filter(r => r.k === 'all' && ok(r, f)).reduce((s, r) => s + r.n, 0)) : '—'; });
   dash.draw(x + 'kpi', e => { const g = dash.data(x + 'steps'); if (msg(e, g)) return; e.replaceChildren(...g.data.map(r => { const c = el('div', 'card'); c.append(el('p', 't', r.step), el('p', 'n', r.n ? day(r.avg) + ' วัน' : '–'), el('p', 'sub', r.n ? `เร็วสุด ${day(r.min)} · นานสุด ${day(r.max)}` : 'ไม่มีวันที่ให้คำนวณ'), el('p', 'sub', `จาก ${nf.format(r.n)} งาน` + (r.neg ? ` ${back} ${nf.format(r.neg)}` : ''))); return c; })); });
@@ -355,8 +356,8 @@ const timeTab = ({x, ds, K, S, bar, A, B, name, from, back, wide}) => {
 };
 timeTab({x:'r', ds:'rpstime', K:{ry:'fy', rs:'svc', rt:'typ', rb:'by'}, S:[['ack','ตอบรับงาน'],['doc','ได้รับเอกสารครบถ้วน'],['rps','RPS ดำเนินการ'],['po','พัสดุส่งออก PO'],['done','งานเสร็จสิ้น']], bar:['ack','doc','rps','done'], A:'svc', B:'typ', name:'RPS', from:'วันที่กรอกเข้าระบบ', back:'ตัดกรอกย้อนหลัง'});
 timeTab({x:'pp', ds:'proctime', K:{py:'fy', pt:'typ', pk:'doc', pb:'by', ps:'scope'}, S:[['appr','อนุมัติ PR'],['ex0','ส่งเรื่องเบิก EX เข้า RPS'],['ex1','RPS ทำเบิก EX เสร็จ']], bar:['appr','ex0','ex1'], A:'typ', B:'doc', name:'PR', from:'วันที่ขอ PR', back:'ตัดวันที่ก่อนวันขอ'});
-timeTab({x:'c', ds:'purchase', wide:true, K:{cy:'fy', cm:'typ', cs:'scope', cb:'by'}, S:[['appr', 'อนุมัติ PR'], ['ask', 'รายงานขอซื้อ/จ้าง'], ['res', 'รายงานผลพิจารณา'], ['win', 'ประกาศผลผู้ชนะ'], ['pd', 'อนุมัติ PD'], ['po', 'ออก PO'], ['rec', 'รับสินค้า'], ['acc', 'ตรวจรับ'], ['bill', 'วางบิล'], ['kv', 'ตั้งหนี้'], ['pay', 'จ่าย'], ['trf', 'ประมาณโอนเงิน']], bar:['po','acc','kv','trf'], A:'typ', name:'Procure', from:'วันที่ PR', back:'ตัดวันที่ก่อนวันที่ PR'});
-document.querySelectorAll('#q-reset').forEach(b => b.addEventListener('click', () => dash.setParams({cy:'', cm:'', cs:'ศว. (MTEC)', cb:''})));
+timeTab({x:'c', ds:'purchase', wide:true, K:{cy:'fy', cm:'typ', cd:'band', cs:'scope', cb:'by'}, S:[['appr', 'อนุมัติ PR'], ['ask', 'รายงานขอซื้อ/จ้าง'], ['res', 'รายงานผลพิจารณา'], ['win', 'ประกาศผลผู้ชนะ'], ['pd', 'อนุมัติ PD'], ['po', 'ออก PO'], ['rec', 'รับสินค้า'], ['acc', 'ตรวจรับ'], ['bill', 'วางบิล'], ['kv', 'ตั้งหนี้'], ['pay', 'จ่าย'], ['trf', 'ประมาณโอนเงิน']], bar:['po','acc','kv','trf'], A:'typ', name:'Procure', from:'วันที่ PR', back:'ตัดวันที่ก่อนวันที่ PR'});
+document.querySelectorAll('#q-reset').forEach(b => b.addEventListener('click', () => dash.setParams({cy:'', cm:'', cd:'', cs:'ศว. (MTEC)', cb:''})));
 document.querySelectorAll('#p-reset').forEach(b => b.addEventListener('click', () => dash.setParams({py:'', pt:'', pk:'', pb:'', ps:'MTEC'})));
 document.querySelectorAll('#r-reset').forEach(b => b.addEventListener('click', () => dash.setParams({ry:'', rs:'', rt:'', rb:''})));
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { for (const x of document.querySelectorAll('#tabs button')) { const on = x === b; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } dash.setParams({tab:b.id.slice(3)}); }));

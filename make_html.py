@@ -8,7 +8,7 @@ HEAD = '''<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name=
 <script>__D3__</script>
 <script>
 const DATA = __DATA__, CALC = {}, DRAW = {}, ON = [];
-let PARAMS = {div:'', proj:'', pri:'', st:'', q:'', stage:'', sort:'amt', ry:'', rs:'', rt:'', rb:'', py:'', pt:'', pk:'', pb:'', ps:'MTEC', cy:'', cm:'', cs:'ศว. (MTEC)', cb:''};
+let PARAMS = {div:'', proj:'', pri:'', st:'', q:'', stage:'', sort:'amt', ry:'', rs:'', rt:'', rb:'', py:'', pt:'', pk:'', pb:'', ps:'MTEC', cy:'', cm:'', cd:'', cs:'ศว. (MTEC)', cb:''};
 const paint = () => { ON.forEach(f => f()); document.querySelectorAll('[data-draw]').forEach(e => { if (!e.closest('[hidden]')) DRAW[e.dataset.draw]?.(e); }); };
 window.dash = { params: () => PARAMS, setParams(o) { PARAMS = {...PARAMS, ...o}; paint(); }, calc(id, o) { CALC[id] = o; }, draw(n, f) { DRAW[n] = f; }, onData(f) { ON.push(f); },
   data(id) { const c = CALC[id]; return {status:'ok', data: c ? c.fn(...c.inputs.map(k => dash.data(k).data)) : DATA[id]}; } };
