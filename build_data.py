@@ -62,7 +62,7 @@ def pr_time(q, pairs, r):
     ex = r[(r.kind == 'EX') & r.ref.notna()].groupby('ref').agg(ex0=('t0', 'min'), ex1=('t1', 'max'))
     e = pairs.dropna().drop_duplicates().join(ex, on='ex').groupby('pr').agg(ex0=('ex0', 'min'), ex1=('ex1', 'max'))
     d = q[q.st.isin(LIVE)].join(e, on='pr').reset_index(drop=True)
-    b = pd.DataFrame(dict(fy=d.fy.astype(str), typ=d.type, doc=d.doc, scope=np.where(d.mtec, 'MTEC', 'หน่วยงานอื่นใน สวทช.'),
+    b = pd.DataFrame(dict(fy=d.fy.astype(str), typ=d.type, doc=d.doc, scope=np.where(d.mtec, 'MTEC', 'หน่วยงานอื่นใน สวทช.'), by=d.rec,
         band=np.select([d.amt.isna() | (d.amt <= 0), d.amt < 1e5, d.amt < 5e5, d.amt < 4e6], ['ไม่ระบุวงเงิน', 'ต่ำกว่า 1 แสน', '1 แสน ถึงต่ำกว่า 5 แสน', '5 แสน ถึงต่ำกว่า 4 ล้าน'], 'ตั้งแต่ 4 ล้าน')))
     return spans(b, d.req, dict(appr=d.appr, ex0=d.ex0, ex1=d.ex1))
 
@@ -106,7 +106,7 @@ def main():
         d = d[d[0].astype(str).str.match(r'PR\d+')].copy(); d['fy'] = y; q.append(d)
     q = pd.concat(q); raw_n = q.groupby('fy').size(); linked = set(q[30].dropna()); pairs = q[[0, 30]].set_axis(['pr', 'ex'], axis=1)
     q = q.drop_duplicates(0).reset_index(drop=True)      # PR เดียวกันพิมพ์ซ้ำตามจำนวนใบ EX ที่อ้างอิง
-    q = pd.DataFrame(dict(pr=q[0], req=pd.to_datetime(q[1], errors='coerce'), appr=pd.to_datetime(q[3], errors='coerce'), type=q[6], doc=q[5],
+    q = pd.DataFrame(dict(pr=q[0], req=pd.to_datetime(q[1], errors='coerce'), appr=pd.to_datetime(q[3], errors='coerce'), type=q[6], doc=q[5], rec=clean(q[25]).str.replace(r'^\d+ ', '', regex=True),
         obj=clean(q[9]), p=code(q[14].astype(str).str.extract(r'\[(P\d{7})\]')[0]), amt=pd.to_numeric(q[20]),
         who=clean(q[23]).str.replace(r'^\d+ ', '', regex=True), st=q[28], fy=q.fy))
     q = q[~q.obj.str.startswith('ทดสอบ')]

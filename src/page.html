@@ -57,12 +57,12 @@
 .pq .f4{grid-template-columns:repeat(4,minmax(0,1fr))}.pq .k5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .pq .bs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px;margin-top:14px}.pq .bs h3{font-size:15px;margin:0 0 6px}
 .pq .br{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 8px;align-items:center;font-size:13px;margin-bottom:6px}.pq .br span{grid-column:1/-1}.pq .br b{text-align:right;font-variant-numeric:tabular-nums}
-.pq .k3{grid-template-columns:repeat(3,minmax(0,1fr))}.pq .tt{min-width:760px}.pq #t-rps{min-width:1080px}.pq .tt th,.pq .tt td{padding:7px 8px}.pq .tt thead tr:nth-child(2) th{top:41px}.pq .tt .l{border-left:1px solid var(--color-border-line)}
+.pq .f5{grid-template-columns:repeat(5,minmax(0,1fr))}.pq .k3{grid-template-columns:repeat(3,minmax(0,1fr))}.pq .tt{min-width:760px}.pq #t-rps{min-width:1080px}.pq .tt th,.pq .tt td{padding:7px 8px}.pq .tt thead tr:nth-child(2) th{top:41px}.pq .tt .l{border-left:1px solid var(--color-border-line)}
 .pq .tt .gh td{background:var(--color-panel);font-weight:700}.pq .tt .c{text-align:center;white-space:nowrap}
 @media(max-width:760px){.pq .k5,.pq .k3,.pq .bs{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .tabs button{padding:8px 10px;font-size:15px}.pq .flow{grid-template-columns:minmax(0,1fr);gap:6px}.pq .st,.pq .st:first-child{clip-path:none;margin:0;padding:16px 18px;border-radius:var(--cds-radius)}.pq .kp,.pq .flt{grid-template-columns:repeat(2,minmax(0,1fr))}.pq .two{grid-template-columns:minmax(0,1fr)}.pq .dv{grid-template-columns:minmax(0,1fr) auto}.pq .dv .tr{grid-column:1/-1;order:3}.pq .det .g{grid-template-columns:minmax(0,1fr)}.pq .kp .n{font-size:23px}}
 </style>
 <div class="pq" lang="th">
-<nav class="tabs" id="tabs" role="tablist" aria-label="ส่วนของ Dashboard"><button type="button" role="tab" id="tb-main" aria-controls="tab-main" aria-selected="true">เร่งรัดจัดซื้อจัดจ้าง</button><button type="button" role="tab" id="tb-rps" aria-controls="tab-rps" aria-selected="false">วิเคราะห์ RPS</button><button type="button" role="tab" id="tb-proc" aria-controls="tab-proc" aria-selected="false">Procure</button></nav>
+<nav class="tabs" id="tabs" role="tablist" aria-label="ส่วนของ Dashboard"><button type="button" role="tab" id="tb-main" aria-controls="tab-main" aria-selected="true">เร่งรัดจัดซื้อจัดจ้าง</button><button type="button" role="tab" id="tb-rps" aria-controls="tab-rps" aria-selected="false">วิเคราะห์ RPS</button><button type="button" role="tab" id="tb-proc" aria-controls="tab-proc" aria-selected="false">ติดตาม</button></nav>
 <div class="tab" id="tab-main" role="tabpanel" aria-labelledby="tb-main">
 <header id="head">
   <h1>เร่งรัดการจัดซื้อจัดจ้าง ปีงบประมาณ 2570</h1>
@@ -151,7 +151,7 @@
     <label>ปีของไฟล์<select class="dash-select" id="r-ry" data-draw="rsel:ry" data-source="rpstime"></select></label>
     <label>ประเภทการบริการ<select class="dash-select" id="r-rs" data-draw="rsel:rs" data-source="rpstime"></select></label>
     <label>ประเภท<select class="dash-select" id="r-rt" data-draw="rsel:rt" data-source="rpstime"></select></label>
-    <label>ผู้ดำเนินการ<select class="dash-select" id="r-rb" data-draw="rsel:rb" data-source="rpstime"></select></label>
+    <label data-names>ผู้ดำเนินการ<select class="dash-select" id="r-rb" data-draw="rsel:rb" data-source="rpstime"></select></label>
   </div>
   <div class="bar"><button class="btn" id="r-reset" type="button">ล้างตัวกรองทั้งหมด</button><p class="sub">วิเคราะห์ <b data-draw="rcount">—</b> งาน</p></div>
 </header>
@@ -173,13 +173,14 @@
 </div>
 <div class="tab" id="tab-proc" role="tabpanel" aria-labelledby="tb-proc" hidden>
 <header id="p-head">
-  <h1>ระยะเวลาจัดซื้อจัดจ้าง (Procure)</h1>
+  <h1>ติดตามระยะเวลาจัดซื้อจัดจ้าง</h1>
   <p class="lead">นับจากวันที่ขอ PR ถึงวันที่ของแต่ละขั้น เป็นวันทำการ จ.–ศ. (0 = วันเดียวกัน) ยังไม่ถึงวันโอนเงิน เพราะรายงาน PR ไม่มีวันที่นั้น</p>
-  <div class="flt f4" id="p-filters">
+  <div class="flt f5" id="p-filters">
     <label>ปีของไฟล์<select class="dash-select" id="p-py" data-draw="ppsel:py" data-source="proctime"></select></label>
     <label>ประเภท PR<select class="dash-select" id="p-pt" data-draw="ppsel:pt" data-source="proctime"></select></label>
     <label>ประเภทเอกสาร<select class="dash-select" id="p-pk" data-draw="ppsel:pk" data-source="proctime"></select></label>
     <label>หน่วยงาน<select class="dash-select" id="p-ps" data-draw="ppsel:ps" data-source="proctime"></select></label>
+    <label data-names>ผู้บันทึก<select class="dash-select" id="p-pb" data-draw="ppsel:pb" data-source="proctime"></select></label>
   </div>
   <div class="bar"><button class="btn" id="p-reset" type="button">ล้างตัวกรองทั้งหมด</button><p class="sub">วิเคราะห์ <b data-draw="ppcount">—</b> PR</p></div>
 </header>
@@ -190,7 +191,8 @@
 <tr><th rowspan="2">ประเภท / จำนวนเงิน</th><th rowspan="2" class="num">PR</th><th colspan="3" class="c l">อนุมัติ PR</th><th colspan="3" class="c l">ส่งเรื่องเบิก EX เข้า RPS</th><th colspan="3" class="c l">RPS ทำเบิก EX เสร็จ</th></tr>
 <tr><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th></tr>
 </thead><tbody data-draw="pptable"></tbody></table></div></section>
-<details id="p-notes" open><summary>ข้อจำกัดของข้อมูล Procure</summary><ul class="sub">
+<section id="p-people" data-names><h2>แยกตามผู้บันทึก</h2><p class="sub">หน่วยเป็นวันทำการ เรียงตามจำนวน PR ชี้ที่ค่าเฉลี่ยเพื่อดูจำนวน PR ที่ใช้คำนวณ เวลาแต่ละขั้นขึ้นกับหลายฝ่าย ไม่ใช่ผลงานของผู้บันทึกคนเดียว</p><div class="sc"><table id="t-people" class="tt" data-source="pppeople"><thead><tr><th rowspan="2">ผู้บันทึก</th><th rowspan="2" class="num">PR</th><th colspan="3" class="c l">อนุมัติ PR</th><th colspan="3" class="c l">ส่งเรื่องเบิก EX เข้า RPS</th><th colspan="3" class="c l">RPS ทำเบิก EX เสร็จ</th></tr><tr><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th><th class="num l">เฉลี่ย</th><th class="num">เร็วสุด</th><th class="num">นานสุด</th></tr></thead><tbody data-draw="pppeople"></tbody></table></div></section>
+<details id="p-notes" open><summary>ข้อจำกัดของข้อมูลติดตาม</summary><ul class="sub">
   <li><b>วันที่ประมาณการโอนเงินและวิธีการจัดหา</b> ไม่มีในรายงาน PR (PB2-R024) จึงใช้ประเภท PR และประเภทเอกสารแทนวิธีการจัดหา และหยุดที่วันที่ RPS ทำเบิก EX เสร็จ ซึ่งยังไม่ใช่วันโอนเงิน</li>
   <li><b>สองขั้นหลัง</b> ได้จากการนำเลข EX ในรายงาน PR ไปจับคู่กับงานใน RPS จึงมีเฉพาะ PR วงเงินเล็กน้อยที่เบิกผ่าน RPS ส่วน PR ทั่วไปไม่มีเลข EX จึงดูได้ถึงขั้นอนุมัติเท่านั้น</li>
   <li><b>MTEC</b> คือ PR ที่ผูกกับโครงการในข้อมูล Project หรือผ่าน RPS ส่วน PR ของหน่วยงานอื่นเลือกดูได้จากตัวกรองหน่วยงาน</li>
@@ -292,7 +294,7 @@ dash.draw('detail', e => { const id = dash.params().proj, r = dash.data('project
 for (const [id, k] of [['f-pri','pri'],['f-st','st'],['f-stage','stage'],['f-sort','sort']]) document.querySelectorAll('#' + id).forEach(s => { s.value = dash.params()[k] || s.options[0].value; s.addEventListener('change', () => dash.setParams({[k]:s.value})); });
 document.querySelectorAll('#f-q').forEach(i => { let t; i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => dash.setParams({q:i.value}), 200); }); });
 document.querySelectorAll('#f-reset').forEach(b => b.addEventListener('click', () => dash.setParams(Object.fromEntries(KEYS.map(k => [k, ''])))));
-// ---------- แท็บวิเคราะห์เวลา (RPS และ Procure): แถวข้อมูลสรุปไว้เป็น n/sum/min/max จึงรวมข้ามปีและข้ามกลุ่มได้ตรง
+// ---------- แท็บวิเคราะห์เวลา (RPS และติดตาม): แถวข้อมูลสรุปไว้เป็น n/sum/min/max จึงรวมข้ามปีและข้ามกลุ่มได้ตรง
 const BAND = ['ต่ำกว่า 1 แสน','1 แสน ถึงต่ำกว่า 5 แสน','5 แสน ถึงต่ำกว่า 4 ล้าน','ตั้งแต่ 4 ล้าน','ไม่ระบุวงเงิน'];
 const agg = R => { const o = {n:0, sum:0, min:null, max:null, neg:0}; for (const r of R) { o.neg += r.neg || 0; if (!r.n) continue; o.n += r.n; o.sum += r.sum || 0; if (o.min === null || r.min < o.min) o.min = r.min; if (o.max === null || r.max > o.max) o.max = r.max; } return {n:o.n, avg:o.n ? o.sum / o.n : null, min:o.min, max:o.max, neg:o.neg}; };
 const day = v => v === null || v === undefined ? '–' : n1.format(v);
@@ -305,6 +307,11 @@ const timeTab = ({x, ds, K, S, bar, A, B, name, from, back}) => {
     for (const r of D) { if (!ok(r, f)) continue; const t = r[A] + '|' + r[B]; if (!g.has(t)) g.set(t, {a:r[A], b:r[B], jobs:0, G:{}}); const o = g.get(t); if (r.k === 'all') o.jobs += r.n; for (const b of ['', r.band]) ((o.G[b] ??= {})[r.k] ??= []).push(r); }
     return [...g.values()].sort((a, b) => b.jobs - a.jobs).flatMap(o => ['', ...BAND].filter(b => o.G[b]).map(b => { const z = {[A]:o.a, [B]:o.b, band:b || 'ทุกวงเงิน', jobs:o.G[b].all.reduce((s, r) => s + r.n, 0)}; for (const [k] of S) { const q = agg(o.G[b][k] || []); z[k + 'N'] = q.n; z[k + 'Avg'] = q.avg; z[k + 'Min'] = q.min; z[k + 'Max'] = q.max; } return z; }));
   }});
+  dash.calc(x + 'people', {title:`ระยะเวลา ${name} รายบุคคล`, description:`วันทำการนับจาก${from}`, inputs:[ds], fn:(D) => { const f = dash.params(), g = new Map();
+    for (const r of D) { if (!ok(r, f)) continue; if (!g.has(r.by)) g.set(r.by, {}); (g.get(r.by)[r.k] ??= []).push(r); }
+    return [...g].map(([by, G]) => { const z = {by, jobs:(G.all || []).reduce((s, r) => s + r.n, 0)}; for (const [k] of S) { const q = agg(G[k] || []); z[k + 'N'] = q.n; z[k + 'Avg'] = q.avg; z[k + 'Min'] = q.min; z[k + 'Max'] = q.max; } return z; }).sort((a, b) => b.jobs - a.jobs); }});
+  const cells = (t, r) => { for (const [k] of S) { const a = td('num l', day(r[k + 'Avg'])); a.title = `จาก ${nf.format(r[k + 'N'])} งาน`; t.append(a, td('num', day(r[k + 'Min'])), td('num', day(r[k + 'Max']))); } return t; };
+  dash.draw(x + 'people', e => { const g = dash.data(x + 'people'); if (g.status !== 'ok' || !g.data.length) return empty(e, 2 + S.length * 3, g); e.replaceChildren(...g.data.map(r => { const t = el('tr'); t.dataset.key = r.by; t.append(td('', r.by), tdn(r.jobs)); return cells(t, r); })); });
   for (const k of Object.keys(K)) dash.draw(x + 'sel:' + k, s => { const f = dash.params(), n = new Map(), c = K[k];
     for (const r of dash.data(ds).data) if (r.k === 'all' && ok(r, f, k)) n.set(r[c], (n.get(r[c]) || 0) + r.n);
     if (f[k] && !n.has(f[k])) n.set(f[k], 0);
@@ -313,12 +320,11 @@ const timeTab = ({x, ds, K, S, bar, A, B, name, from, back}) => {
   dash.draw(x + 'count', e => { const g = dash.data(ds), f = dash.params(); e.textContent = g.status === 'ok' ? nf.format(g.data.filter(r => r.k === 'all' && ok(r, f)).reduce((s, r) => s + r.n, 0)) : '—'; });
   dash.draw(x + 'kpi', e => { const g = dash.data(x + 'steps'); if (msg(e, g)) return; e.replaceChildren(...g.data.map(r => { const c = el('div', 'card'); c.append(el('p', 't', r.step), el('p', 'n', r.n ? day(r.avg) + ' วัน' : '–'), el('p', 'sub', r.n ? `เร็วสุด ${day(r.min)} · นานสุด ${day(r.max)}` : 'ไม่มีวันที่ให้คำนวณ'), el('p', 'sub', `จาก ${nf.format(r.n)} งาน` + (r.neg ? ` ${back} ${nf.format(r.neg)}` : ''))); return c; })); });
   dash.draw(x + 'bars', e => { const g = dash.data(x + 'bands'); if (msg(e, g)) return; const mx = Math.max(...g.data.map(r => r.avg || 0)) || 1; e.replaceChildren(...bars.map(([k, t]) => { const c = el('div'); c.append(el('h3', '', t)); for (const r of g.data.filter(r => r.k === k)) { const b = el('div', 'br'), tr = el('div', 'tr'), i = el('i'); i.style.cssText = `width:${(r.avg || 0) / mx * 100}%;background:var(--g)` + (r.n ? '' : ';display:none'); tr.append(i); b.title = `${r.band}: เฉลี่ย ${day(r.avg)} เร็วสุด ${day(r.min)} นานสุด ${day(r.max)} วัน จาก ${nf.format(r.n)} งาน`; b.append(el('span', '', `${r.band} (${nf.format(r.n)} งาน)`), tr, el('b', '', day(r.avg))); c.append(b); } return c; })); });
-  dash.draw(x + 'table', e => { const g = dash.data(x + 'table'); if (g.status !== 'ok' || !g.data.length) return empty(e, 2 + S.length * 3, g); e.replaceChildren(...g.data.map(r => { const top = r.band === 'ทุกวงเงิน', t = el('tr', top ? 'gh' : ''), h = td('', top ? r[A] : r.band); t.dataset.key = [r[A], r[B], r.band].join('|'); if (top && r[B] !== 'ไม่ระบุ') h.append(el('small', '', r[B])); if (!top) h.style.paddingLeft = '24px'; t.append(h, tdn(r.jobs));
-    for (const [k] of S) { const a = td('num l', day(r[k + 'Avg'])); a.title = `จาก ${nf.format(r[k + 'N'])} งาน`; t.append(a, td('num', day(r[k + 'Min'])), td('num', day(r[k + 'Max']))); } return t; })); });
+  dash.draw(x + 'table', e => { const g = dash.data(x + 'table'); if (g.status !== 'ok' || !g.data.length) return empty(e, 2 + S.length * 3, g); e.replaceChildren(...g.data.map(r => { const top = r.band === 'ทุกวงเงิน', t = el('tr', top ? 'gh' : ''), h = td('', top ? r[A] : r.band); t.dataset.key = [r[A], r[B], r.band].join('|'); if (top && r[B] !== 'ไม่ระบุ') h.append(el('small', '', r[B])); if (!top) h.style.paddingLeft = '24px'; t.append(h, tdn(r.jobs)); return cells(t, r); })); });
 };
 timeTab({x:'r', ds:'rpstime', K:{ry:'fy', rs:'svc', rt:'typ', rb:'by'}, S:[['ack','ตอบรับงาน'],['doc','ได้รับเอกสารครบถ้วน'],['rps','RPS ดำเนินการ'],['po','พัสดุส่งออก PO'],['done','งานเสร็จสิ้น']], bar:['ack','doc','rps','done'], A:'svc', B:'typ', name:'RPS', from:'วันที่กรอกเข้าระบบ', back:'ตัดกรอกย้อนหลัง'});
-timeTab({x:'pp', ds:'proctime', K:{py:'fy', pt:'typ', pk:'doc', ps:'scope'}, S:[['appr','อนุมัติ PR'],['ex0','ส่งเรื่องเบิก EX เข้า RPS'],['ex1','RPS ทำเบิก EX เสร็จ']], bar:['appr','ex0','ex1'], A:'typ', B:'doc', name:'Procure', from:'วันที่ขอ PR', back:'ตัดวันที่ก่อนวันขอ'});
-document.querySelectorAll('#p-reset').forEach(b => b.addEventListener('click', () => dash.setParams({py:'', pt:'', pk:'', ps:'MTEC'})));
+timeTab({x:'pp', ds:'proctime', K:{py:'fy', pt:'typ', pk:'doc', pb:'by', ps:'scope'}, S:[['appr','อนุมัติ PR'],['ex0','ส่งเรื่องเบิก EX เข้า RPS'],['ex1','RPS ทำเบิก EX เสร็จ']], bar:['appr','ex0','ex1'], A:'typ', B:'doc', name:'PR', from:'วันที่ขอ PR', back:'ตัดวันที่ก่อนวันขอ'});
+document.querySelectorAll('#p-reset').forEach(b => b.addEventListener('click', () => dash.setParams({py:'', pt:'', pk:'', pb:'', ps:'MTEC'})));
 document.querySelectorAll('#r-reset').forEach(b => b.addEventListener('click', () => dash.setParams({ry:'', rs:'', rt:'', rb:''})));
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => { for (const x of document.querySelectorAll('#tabs button')) { const on = x === b; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } dash.setParams({tab:b.id.slice(3)}); }));
 document.querySelectorAll('#d-close').forEach(b => b.addEventListener('click', () => dash.setParams({proj:''})));
