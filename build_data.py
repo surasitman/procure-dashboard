@@ -43,16 +43,28 @@ def rps_time(raw):
     a = pd.to_numeric(a, errors='coerce')
     b = pd.DataFrame(dict(fy=d.fy, svc=text('ประเภทการบริการ').str.split(' : ').str[0], typ=text('ประเภท'), by=text('ผู้ดำเนินการ'),
         band=np.select([a.isna() | (a <= 0), a < 1e5, a < 5e5, a < 4e6], ['ไม่ระบุวงเงิน', 'ต่ำกว่า 1 แสน', '1 แสน ถึงต่ำกว่า 5 แสน', '5 แสน ถึงต่ำกว่า 4 ล้าน'], 'ตั้งแต่ 4 ล้าน')))
-    G = ['fy', 'svc', 'typ', 'by', 'band']; t0 = thai_date(d['วันที่กรอกเข้าระบบ'])
+    return spans(b, thai_date(d['วันที่กรอกเข้าระบบ']), {k: thai_date(d[c]) for k, c in STEP.items()})
+
+def spans(b, t0, steps):                                # สรุปวันทำการจาก t0 ถึงแต่ละขั้น ตามทุกคอลัมน์ใน b
+    G = list(b.columns)
     out = [b.groupby(G).size().rename('n').reset_index().assign(k='all')]
-    for k, c in STEP.items():
-        t = thai_date(d[c]); ok = t0.notna() & t.notna(); z = b[ok].copy()
+    for k, t in steps.items():
+        ok = t0.notna() & t.notna(); z = b[ok].copy()
         z['v'] = np.busday_count(t0[ok].values.astype('M8[D]'), t[ok].values.astype('M8[D]')); z['neg'] = t[ok] < t0[ok]
         z['v'] = z.v.where(~z.neg)                       # วันที่ก่อนวันกรอก = กรอกย้อนหลัง ไม่นำมาคิดเวลา
         g = z.groupby(G).agg(n=('v', 'count'), sum=('v', 'sum'), min=('v', 'min'), max=('v', 'max'), neg=('neg', 'sum')).reset_index()
         out.append(g.assign(k=k))
     o = pd.concat(out, ignore_index=True)
     return o.astype(object).where(o.notna(), None).to_dict('records')
+
+def pr_time(q, pairs, r):
+    """ระยะเวลาจากวันที่ขอ PR ถึงวันอนุมัติ และถึงวันที่ RPS รับ/ทำเบิก EX ของ PR นั้นเสร็จ (ไฟล์ PR ไม่มีวันที่ PO ตรวจรับ หรือโอนเงิน)"""
+    ex = r[(r.kind == 'EX') & r.ref.notna()].groupby('ref').agg(ex0=('t0', 'min'), ex1=('t1', 'max'))
+    e = pairs.dropna().drop_duplicates().join(ex, on='ex').groupby('pr').agg(ex0=('ex0', 'min'), ex1=('ex1', 'max'))
+    d = q[q.st.isin(LIVE)].join(e, on='pr').reset_index(drop=True)
+    b = pd.DataFrame(dict(fy=d.fy.astype(str), typ=d.type, doc=d.doc, scope=np.where(d.mtec, 'MTEC', 'หน่วยงานอื่นใน สวทช.'),
+        band=np.select([d.amt.isna() | (d.amt <= 0), d.amt < 1e5, d.amt < 5e5, d.amt < 4e6], ['ไม่ระบุวงเงิน', 'ต่ำกว่า 1 แสน', '1 แสน ถึงต่ำกว่า 5 แสน', '5 แสน ถึงต่ำกว่า 4 ล้าน'], 'ตั้งแต่ 4 ล้าน')))
+    return spans(b, d.req, dict(appr=d.appr, ex0=d.ex0, ex1=d.ex1))
 
 def main():
     P, R, Q = ROOT / 'Project', ROOT / 'RPS', ROOT / 'PR'
@@ -92,9 +104,9 @@ def main():
     q = []
     for y, d in zip((FY - 1, FY), pr_raw):
         d = d[d[0].astype(str).str.match(r'PR\d+')].copy(); d['fy'] = y; q.append(d)
-    q = pd.concat(q); raw_n = q.groupby('fy').size(); linked = set(q[30].dropna())
+    q = pd.concat(q); raw_n = q.groupby('fy').size(); linked = set(q[30].dropna()); pairs = q[[0, 30]].set_axis(['pr', 'ex'], axis=1)
     q = q.drop_duplicates(0).reset_index(drop=True)      # PR เดียวกันพิมพ์ซ้ำตามจำนวนใบ EX ที่อ้างอิง
-    q = pd.DataFrame(dict(pr=q[0], req=pd.to_datetime(q[1], errors='coerce'), appr=pd.to_datetime(q[3], errors='coerce'), type=q[6],
+    q = pd.DataFrame(dict(pr=q[0], req=pd.to_datetime(q[1], errors='coerce'), appr=pd.to_datetime(q[3], errors='coerce'), type=q[6], doc=q[5],
         obj=clean(q[9]), p=code(q[14].astype(str).str.extract(r'\[(P\d{7})\]')[0]), amt=pd.to_numeric(q[20]),
         who=clean(q[23]).str.replace(r'^\d+ ', '', regex=True), st=q[28], fy=q.fy))
     q = q[~q.obj.str.startswith('ทดสอบ')]
@@ -203,6 +215,7 @@ def main():
     save('monthly', rows, 'Project/ProjectExpensePlan.xlsx, RPS, PR')
     save('actions', x.to_dict('records'), 'RPS/2569-2570.xls, PR/2570.xlsx')
     save('leadtime', lt, 'RPS/2568-2570.xls'); save('facts', facts, 'Project, RPS, PR')
+    save('proctime', pr_time(q, pairs, r), 'PR/2569-2570.xlsx, RPS/2568-2570.xls')
     save('rpstime', rpst, f'RPS/{min(old, default=FY - 2)}-{FY}.xls')
     import make_html; make_html.make()                  # สร้าง index.html ใหม่ทุกครั้ง
 if __name__ == '__main__': main()

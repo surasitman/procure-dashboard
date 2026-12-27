@@ -8,7 +8,7 @@ HEAD = '''<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name=
 <script>__D3__</script>
 <script>
 const DATA = __DATA__, CALC = {}, DRAW = {}, ON = [];
-let PARAMS = {div:'', proj:'', pri:'', st:'', q:'', stage:'', sort:'amt', ry:'', rs:'', rt:'', rb:''};
+let PARAMS = {div:'', proj:'', pri:'', st:'', q:'', stage:'', sort:'amt', ry:'', rs:'', rt:'', rb:'', py:'', pt:'', pk:'', ps:'MTEC'};
 const paint = () => { ON.forEach(f => f()); document.querySelectorAll('[data-draw]').forEach(e => { if (!e.closest('[hidden]')) DRAW[e.dataset.draw]?.(e); }); };
 window.dash = { params: () => PARAMS, setParams(o) { PARAMS = {...PARAMS, ...o}; paint(); }, calc(id, o) { CALC[id] = o; }, draw(n, f) { DRAW[n] = f; }, onData(f) { ON.push(f); },
   data(id) { const c = CALC[id]; return {status:'ok', data: c ? c.fn(...c.inputs.map(k => dash.data(k).data)) : DATA[id]}; } };
@@ -30,10 +30,10 @@ def write(path, data, page):
     path.parent.mkdir(exist_ok=True); path.write_text(head + page + '</body></html>', encoding='utf-8'); print('สร้าง', path)
 
 def make():
-    data = {n: json.loads((HERE / f'data/{n}.json').read_text(encoding='utf-8'))['rows'] for n in ('projects', 'monthly', 'actions', 'leadtime', 'facts', 'rpstime')}
+    data = {n: json.loads((HERE / f'data/{n}.json').read_text(encoding='utf-8'))['rows'] for n in ('projects', 'monthly', 'actions', 'leadtime', 'facts', 'rpstime', 'proctime')}
     page = (HERE / 'src/page.html').read_text(encoding='utf-8')
     write(HERE / 'index.html', data, page)               # ฉบับเต็ม ใช้ในเครื่อง ไม่ขึ้น GitHub
     keep = [x for x in page.split('\n') if 'id="r-rb"' not in x]
     assert len(keep) == page.count('\n'), 'หาตัวกรองผู้ดำเนินการไม่พบ'
-    write(HERE / 'docs/index.html', {**data, 'rpstime': no_names(data['rpstime'])}, '\n'.join(keep).replace('.f4{grid-template-columns:repeat(4', '.f4{grid-template-columns:repeat(3'))   # ฉบับสาธารณะ
+    write(HERE / 'docs/index.html', {**data, 'rpstime': no_names(data['rpstime'])}, '\n'.join(keep).replace('class="flt f4" id="r-filters"', 'class="flt" id="r-filters"'))   # ฉบับสาธารณะ
 if __name__ == '__main__': make()
